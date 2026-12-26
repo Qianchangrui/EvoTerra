@@ -1,0 +1,49 @@
+name: "建议仿真场景 · New scenario"
+description: "设计房间、户外地图或不断变化的任务。Propose an indoor, outdoor or changing environment."
+title: "[Scene] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        中英文均可。可以用文字描述或自己绘制的草图。请勿公开私人住址、精确坐标或敏感平面图。
+
+        Write in English or Chinese. A description or an original sketch is enough. Omit private addresses, precise coordinates and sensitive floor plans.
+  - type: dropdown
+    id: setting
+    attributes:
+      label: "场景类型 · Setting"
+      options:
+        - "房间或室内 · Room or indoor space"
+        - "户外或大地图 · Outdoor or large map"
+        - "动态或随机世界 · Changing or randomized world"
+        - "连续多段任务 · Continuous multi-turn task"
+        - "其他 · Other"
+    validations:
+      required: true
+  - type: textarea
+    id: layout
+    attributes:
+      label: "起点与环境 · Start and surroundings"
+      description: "小车从哪里出发？哪些地标、障碍物或变化会影响路线？Describe the start, landmarks, obstacles and changes along the way."
+      placeholder: "小车从仓库入口出发。两排货架挡住蓝色板子，左侧通道会临时封闭。"
+    validations:
+      required: true
+  - type: input
+    id: instruction
+    attributes:
+      label: "给小车的一句话 · Rover instruction"
+      placeholder: "帮我找到货架后面的蓝色板子，停在它前面的圈里。"
+  - type: textarea
+    id: success
+    attributes:
+      label: "怎样算成功 · Success criteria"
+      description: "请描述可观察的终点或行为。What should an observer see when the rover succeeds?"
+      placeholder: "绕开封闭通道，在蓝色板子前的圈内主动停车。"
+    validations:
+      required: true
+  - type: textarea
+    id: variation
+    attributes:
+      label: "希望对比的条件 · Variations to compare"
+      description: "例如天气、随机种子、遮挡、路障出现时机或下一句指令。Consider weather, seeds, occlusion, timing or the next instruction."

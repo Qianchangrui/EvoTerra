@@ -1,0 +1,63 @@
+name: "反馈故障 · Bug report"
+description: "报告启动失败、仿真异常、算法接入或评测错误。Report a problem with startup, simulation, policies or scoring."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        中英文均可。这里公开可见，分享截图或日志前请遮盖密钥、私人路径和个人信息。
+
+        English and Chinese are welcome. This report is public. Redact secrets, local paths and personal details.
+  - type: dropdown
+    id: area
+    attributes:
+      label: "出错位置 · Affected area"
+      options:
+        - "安装或启动 · Installation or startup"
+        - "VLN Lab"
+        - "VLN Drive"
+        - "开放世界探索 · Open World"
+        - "连续世界 · Continuous world"
+        - "算法或权重导入 · Policy or weight import"
+        - "评测、回放或报告 · Scoring, replay or export"
+        - "其他或不确定 · Other or unsure"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "复现步骤 · Steps to reproduce"
+      description: "从启动方式开始，写下点击顺序或命令。Start with the launcher or command, then list the steps."
+      placeholder: |
+        1. 双击 Start-Continuous.cmd
+        2. 选择 Station RGB-D 和蓝色板子
+        3. 点击「发送指令并启动」
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "实际结果 · What happened"
+      description: "可附脱敏后的报错或截图。若卡住，请写下最后变化的计数或时间。Include a redacted error or the last moving counter if the rover froze."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "预期结果 · What you expected"
+      placeholder: "例如，小车应该停在蓝板前的圈里并等待下一句。"
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: "任务条件 · Run details"
+      description: "如适用，提供种子、场景、算法、传感器、原始指令和出错时间。Include the seed, scene, policy, sensors, instruction and time if relevant."
+      placeholder: "Seed 42 · Grassland · Station RGB-D · 帮我找到蓝色板子，在它前面的圈里停下。"
+  - type: input
+    id: environment
+    attributes:
+      label: "运行环境 · Environment"
+      description: "系统、浏览器、Node.js 或 Python 版本、显卡、项目版本。OS, browser, runtime, GPU and revision if known."
+      placeholder: "Windows 11 · Chrome · Node.js 24 · Python 3.13"

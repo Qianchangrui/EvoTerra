@@ -1,6 +1,23 @@
 # Contributing to EvoTerra
 
-The project is written in English and uses strict TypeScript. Start by reading [the architecture](ARCHITECTURE.md) and [the evaluation protocol](RESEARCH.md). The worker and CLI should continue to use the same simulation code.
+问题和建议可以用中文或英文提交。请遵守[社区行为准则](CODE_OF_CONDUCT.md)。只有一句想法也可以直接去[置顶帖](https://github.com/Qianchangrui/EvoTerra/issues/1)留言。
+
+We welcome feedback in English and Chinese. Please follow our [code of conduct](CODE_OF_CONDUCT.md). Share a quick idea in the [pinned thread](https://github.com/Qianchangrui/EvoTerra/issues/1), or [choose a form](https://github.com/Qianchangrui/EvoTerra/issues/new/choose) to give more detail.
+
+| 提交反馈 · Feedback | What to include |
+| --- | --- |
+| [反馈故障 · Bug report](https://github.com/Qianchangrui/EvoTerra/issues/new?template=01-bug.yml) | Steps, expected behavior and what you saw |
+| [接入 VLN 算法 · VLN integration](https://github.com/Qianchangrui/EvoTerra/issues/new?template=02-vln-algorithm.yml) | Model name, one instruction, sensors and a public reference if available |
+| [建议仿真场景 · New scenario](https://github.com/Qianchangrui/EvoTerra/issues/new?template=03-scene.yml) | Starting location, obstacles, changes and a success condition |
+| [提出新功能 · Feature request](https://github.com/Qianchangrui/EvoTerra/issues/new?template=04-feature.yml) | What you want to do and how you would recognize a good result |
+
+Issues and pull requests are public. Remove credentials, private paths, weights and identifying data from examples, logs and screenshots. To report abusive content, use the [reporting instructions](CODE_OF_CONDUCT.md#reporting-and-moderation).
+
+## Pull requests
+
+The [pull request template](.github/pull_request_template.md) asks for the purpose, checks and limitations of a change. Omit sections that do not apply. A documentation fix can list the links or examples you checked. For a navigation result, include the starting conditions, sensors and action budget so another contributor can repeat the comparison.
+
+The project uses strict TypeScript. Start by reading [the architecture](ARCHITECTURE.md) and [the evaluation protocol](RESEARCH.md). The worker and CLI should continue to use the same simulation code.
 
 ## Local development
 
@@ -76,10 +93,6 @@ Use `npx playwright install ffmpeg` for video capture when the optional encoder 
 
 For a portable distribution, copy `dist/`, `scripts/offline.mjs`, `Start-Offline.cmd`, `docs/OFFLINE.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md` and `public/licenses/` into an empty directory, preserving paths. The compiled edition does not need node_modules. With development dependencies installed in the source checkout, `npm run test:offline -- path/to/extracted-folder` verifies that copy by starting its own packaged launcher on a free loopback port.
 
-## Suggesting a feature
-
-[Share your idea in the pinned feedback thread](https://github.com/Qianchangrui/EvoTerra/issues/1). English and Chinese are both welcome. An example command for the rover and the result you want to see are enough.
-
-## Reporting an issue
+## Reproducing a simulation issue
 
 Include the OS, Node and browser versions, GPU or software renderer, launch command, seed and starting biome. Give steps or a minimal snapshot, expected and actual outcomes, and an event time. Check logs for identifying local paths before sharing. Include the clock type when reporting duration. For a freeze, report the last time area, goal or collision counters changed.

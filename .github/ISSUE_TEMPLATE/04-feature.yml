@@ -1,0 +1,32 @@
+name: "提出新功能 · Feature request"
+description: "建议改进操作、传感器、评测指标或报告。Suggest a change to controls, sensing, evaluation or reports."
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        只有一句灵感？欢迎直接在[置顶帖](https://github.com/Qianchangrui/EvoTerra/issues/1)留言。这里的内容公开可见，请使用脱敏示例。
+
+        A quick idea can go in the [pinned thread](https://github.com/Qianchangrui/EvoTerra/issues/1). Use public examples without private data.
+  - type: textarea
+    id: need
+    attributes:
+      label: "当前遇到的困难 · What are you trying to do?"
+      description: "你在哪个环节遇到了什么困难？Where do you get stuck in your workflow?"
+      placeholder: "我想比较两种算法在雨天和晴天的表现，现在需要逐条筛选报告。"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "希望怎样改进 · Proposed change"
+      description: "说说希望怎样操作、看到什么结果。How should the feature work and what should it show?"
+      placeholder: "在报告里按天气分组，分别显示每种算法的成功次数、样本数和平均 SPL。"
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: "怎样验证 · How could we check it?"
+      description: "可以给出一条示例指令、对比方法或预期输出。A sample instruction, comparison or expected output helps."

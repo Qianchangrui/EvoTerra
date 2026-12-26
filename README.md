@@ -8,6 +8,8 @@ Give the rover one instruction, such as “Find the blue sign.” Watch it searc
 
 **[你希望下一版加入什么功能？点这里留言](https://github.com/Qianchangrui/EvoTerra/issues/1)** 可以写一句你想让小车执行的指令，或说说你还想测试哪些场景、传感器和指标。
 
+[提交反馈 · Open an issue](https://github.com/Qianchangrui/EvoTerra/issues/new/choose)　故障反馈 / VLN 算法接入 / 仿真场景 / 新功能 · [参与贡献 · Contribute](CONTRIBUTING.md) · [行为准则 · Code of conduct](CODE_OF_CONDUCT.md)
+
 **[连续世界使用指南](docs/CONTINUOUS.md) · [复制导航指令和开发提示词](docs/EVOTERRA_PROMPT.md)**　Windows 双击 [Start-Continuous.cmd](Start-Continuous.cmd)，选择「蓝色板子」，发送“帮我找到蓝色板子，在它前面的圈里停下。”停车后换目标继续。也可以鼠标点地、导入带大权重的模型文件夹、导出 HTML、CSV 和 JSON。
 
 ![VLN Lab, VLN Drive and Open World in the EvoTerra navigation bar above a grassland simulation](docs/evoterra-overview.png)

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "一句话建议 · Quick feedback"
+    url: "https://github.com/Qianchangrui/EvoTerra/issues/1"
+    about: "在置顶帖里留下一条想让小车执行的指令。Share a rover instruction or a short idea in the pinned thread."
+  - name: "连续世界使用指南 · Continuous world guide"
+    url: "https://github.com/Qianchangrui/EvoTerra/blob/main/docs/CONTINUOUS.md"
+    about: "查看模型导入、鼠标选点和报告导出的步骤。Learn how to import a policy, pick a target and export a report."

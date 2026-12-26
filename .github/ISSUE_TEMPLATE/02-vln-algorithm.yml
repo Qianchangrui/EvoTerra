@@ -1,0 +1,57 @@
+name: "接入 VLN 算法 · VLN integration"
+description: "申请支持新的导航模型或适配器。Suggest a navigation policy or an adapter for EvoTerra."
+title: "[VLN] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        只分享可公开的资料。请勿上传权重、访问令牌或私有数据。已有模型可参考[本地接入指南](https://github.com/Qianchangrui/EvoTerra/blob/main/algorithms/vln/README.md)。
+
+        Use public references only. Keep checkpoints, tokens and private data on your machine. See the [local adapter guide](https://github.com/Qianchangrui/EvoTerra/blob/main/docs/VLN.md).
+  - type: input
+    id: model
+    attributes:
+      label: "算法或模型名称 · Policy or model"
+      description: "如有多个版本，请注明版本号。Include the version if known."
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: "示例指令和预期动作 · Task and behavior"
+      description: "希望小车听到哪句话，最后做什么？Give a sample instruction and describe the desired outcome."
+      placeholder: "找到蓝色板子，在它前面的圈里停下。停车后从原地继续寻找绿色板子。"
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: "公开资料 · Public references"
+      description: "可填写论文、代码、模型卡或许可证链接。A paper, repository, model card or license link is helpful."
+  - type: dropdown
+    id: modes
+    attributes:
+      label: "使用场景 · Where should it run?"
+      multiple: true
+      options:
+        - "VLN Lab"
+        - "VLN Drive"
+        - "连续世界 · Continuous world"
+  - type: dropdown
+    id: sensors
+    attributes:
+      label: "所需传感器 · Required sensors"
+      description: "只选算法确实需要的输入。不确定可留空。Select only the inputs the policy needs. Leave blank if unsure."
+      multiple: true
+      options:
+        - "RGB 相机 · RGB camera"
+        - "深度图 · Depth (depth_mm)"
+        - "激光雷达 · LiDAR"
+        - "仅使用基础运动观测 · Motion only"
+        - "其他输入 · Other"
+  - type: textarea
+    id: runtime
+    attributes:
+      label: "运行条件和接口 · Runtime and interface"
+      description: "可说明依赖、权重大小、显存、动作格式、额外输入或记忆需求。Describe dependencies, weight size, VRAM, actions, extra inputs or memory requirements."
