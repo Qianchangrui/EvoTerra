@@ -1,0 +1,157 @@
+{
+  "version": "159.0.8154.113",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "rows": [
+    {
+      "quality": "Medium",
+      "camera": "Follow",
+      "speed": "1",
+      "initial": "00:00:00",
+      "final": "00:00:10",
+      "wall": 10.314,
+      "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "fps": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "mean": 120
+    },
+    {
+      "quality": "High",
+      "camera": "Follow",
+      "speed": "1",
+      "initial": "00:00:00",
+      "final": "00:00:10",
+      "wall": 10.3125,
+      "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "fps": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        119,
+        120,
+        120
+      ],
+      "mean": 119.9
+    },
+    {
+      "quality": "Low",
+      "camera": "Follow",
+      "speed": "1",
+      "initial": "00:00:00",
+      "final": "00:00:10",
+      "wall": 10.310300000011921,
+      "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "fps": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "mean": 30
+    },
+    {
+      "quality": "Medium",
+      "camera": "Sensors",
+      "speed": "1",
+      "initial": "00:00:00",
+      "final": "00:00:10",
+      "wall": 10.311600000023843,
+      "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "fps": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "mean": 120
+    },
+    {
+      "quality": "Research",
+      "camera": "Follow",
+      "speed": "10",
+      "initial": "00:00:00",
+      "final": "00:01:43",
+      "wall": 10.310199999988079,
+      "renderer": "ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "fps": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "mean": 5
+    }
+  ],
+  "playback": [
+    {
+      "requested": 0.5,
+      "initial": 103.6,
+      "final": 106.7,
+      "wall": 6.2505,
+      "achieved": 0.49596032317414745
+    },
+    {
+      "requested": 1,
+      "initial": 106.7,
+      "final": 112.9,
+      "wall": 6.25,
+      "achieved": 0.9920000000000004
+    },
+    {
+      "requested": 2,
+      "initial": 113,
+      "final": 125.5,
+      "wall": 6.251300000011921,
+      "achieved": 1.999584086506193
+    },
+    {
+      "requested": 5,
+      "initial": 125.5,
+      "final": 156.7,
+      "wall": 6.254899999976158,
+      "achieved": 4.988089337978051
+    },
+    {
+      "requested": 10,
+      "initial": 156.9,
+      "final": 219.1,
+      "wall": 6.251199999988079,
+      "achieved": 9.950089582819075
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,25 @@
+"id","scene_seed","layout","instruction","baseline","candidate","result","instruction_delta","sr_delta","spl_delta","final_error_delta_m","ndtw_delta","contacts_delta","path_delta_m","mean_response_delta_ms"
+"D72019-1",72019,"open","Go to the green door and stop in front of it.","complete","complete","tie",0,0,0,0,0,0,0,0.09815600000001545
+"D72019-2",72019,"open","Go to the orange door and stop in front of it.","complete","complete","tie",0,0,0,0,0,0,0,0.28001739130434533
+"D72031-1",72031,"shelves","Park in front of the purple loading door.","complete","complete","tie",0,0,0,0,0,0,0,-0.02819999999998668
+"D72031-2",72031,"shelves","Park in front of the orange loading door.","complete","complete","tie",0,0,0,0,0,0,0,0.019715384615473397
+"D72053-1",72053,"gates","Drive through the purple gate, then stop at the green door.","wrong gate","complete","win",1,0,-0.13299331149036264,0.4893880824139166,0.46304458559609807,0,3.8439342910701875,0.5734183035713869
+"D72053-2",72053,"gates","Drive through the yellow gate, then stop at the green door.","complete","complete","tie",0,0,-0.04087994214697965,0.07675974253121354,0.15208001472894161,0,1.0597092659392757,-0.002449753694551582
+"D72073-1",72073,"open","Park in front of the purple loading door.","complete","complete","tie",0,0,0,0,0,0,0,0.06984500000021399
+"D72073-2",72073,"open","Park in front of the blue loading door.","complete","complete","tie",0,0,0,0,0,0,0,-0.05640384615396776
+"D72089-1",72089,"shelves","Go to the green door and stop in front of it.","complete","complete","tie",0,0,0,0,0,0,0,0.26472222222229114
+"D72089-2",72089,"shelves","Go to the purple door and stop in front of it.","complete","complete","tie",0,0,0,0,0,0,0,-0.2588879999999696
+"D72101-1",72101,"gates","Use the green gate first. Park in front of the yellow loading door.","complete","complete","tie",0,0,-0.04003034863867283,0.39396892019649155,0.12318480940331128,0,1.0525054310979165,0.5059376190476019
+"D72101-2",72101,"gates","Use the orange gate first. Park in front of the yellow loading door.","wrong gate","complete","win",1,0,-0.1371996171597315,0.2986693152652994,0.43113636111410975,0,4.048161852940996,0.3059023809525465
+"D72109-1",72109,"open","Go to the orange door and stop in front of it.","complete","complete","tie",0,0,0,0,0,0,0,-0.25135185185185804
+"D72109-2",72109,"open","Go to the yellow door and stop in front of it.","complete","complete","tie",0,0,0,0,0,0,0,-0.054262500000125335
+"D72133-1",72133,"shelves","Park in front of the yellow loading door.","complete","complete","tie",0,0,0,0,0,0,0,0.19244642857152705
+"D72133-2",72133,"shelves","Park in front of the green loading door.","complete","complete","tie",0,0,0,0,0,0,0,-0.08759090909089462
+"D72161-1",72161,"gates","Drive through the orange gate, then stop at the purple door.","complete","complete","tie",0,0,-0.0606982999828064,0.24695572230181728,0.1419784056489488,0,1.634340555581435,0.6017330952381474
+"D72161-2",72161,"gates","Drive through the green gate, then stop at the purple door.","wrong gate","complete","win",1,0,-0.07524464157768385,0.342065457519258,0.53032597649366,0,2.060118170864893,0.6952299107142847
+"D72173-1",72173,"open","Park in front of the orange loading door.","complete","complete","tie",0,0,0,0,0,0,0,0.03233076923082123
+"D72173-2",72173,"open","Park in front of the blue loading door.","complete","complete","tie",0,0,0,0,0,0,0,-0.06363999999966818
+"D72197-1",72197,"shelves","Go to the orange door and stop in front of it.","complete","complete","tie",0,0,0,0,0,0,0,-0.06357307692297365
+"D72197-2",72197,"shelves","Go to the green door and stop in front of it.","complete","complete","tie",0,0,0,0,0,0,0,0.013388888888584916
+"D72221-1",72221,"gates","Use the purple gate first. Park in front of the yellow loading door.","wrong gate","complete","win",1,0,-0.157333643738648,0.029283111149099983,0.4697621244517175,0,4.3593486067484335,0.4779394230768439
+"D72221-2",72221,"gates","Use the blue gate first. Park in front of the yellow loading door.","complete","complete","tie",0,0,-0.07170105465026655,-0.0848315370784758,0.11476334853765557,0,1.794738801343236,0.5802058974358699

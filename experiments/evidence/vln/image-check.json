@@ -1,0 +1,131 @@
+{
+  "run": "vln-20261225T185652061Z-6a896a4a",
+  "python": "3.13.9",
+  "numpy": "2.3.5",
+  "pillow": "12.0.0",
+  "inputPacketsVerified": 1306,
+  "rgbDImagesPerPacket": 2,
+  "method": "Decode both PNGs via Pillow. Build each original observation with RGB uint8 and depth little-endian uint16. Check recorded SHA-256, action, archive CRC and ZIP digest.",
+  "archives": [
+    {
+      "name": "D72019-1-rgbd.zip",
+      "frames": 50,
+      "sha256": "9a1ddb109fb41c58df4a17e0d41670318229dcfa34d8aa17f8361b75d7db864d"
+    },
+    {
+      "name": "D72019-2-rgbd.zip",
+      "frames": 46,
+      "sha256": "126e7d8c91c98174f3b80a85dd07e11a81b7b72df26e8cc3b8289b40cdd0c727"
+    },
+    {
+      "name": "D72031-1-rgbd.zip",
+      "frames": 54,
+      "sha256": "bc3a7f22f60384067a15d261955bc50c5bf375e334a3b9d21177b9b765457e2b"
+    },
+    {
+      "name": "D72031-2-rgbd.zip",
+      "frames": 52,
+      "sha256": "04acdb70aba754114b282d005598ac2698064c5fa1d6c96f6eac6ca01d821c9c"
+    },
+    {
+      "name": "D72053-1-rgbd.zip",
+      "frames": 60,
+      "sha256": "ffa5fea7e41b9cd259c31458a364d890d72f949c9e77770440a4f1d34471bbff"
+    },
+    {
+      "name": "D72053-2-rgbd.zip",
+      "frames": 57,
+      "sha256": "475a2bf91d5f3bd6c76f7e82a1691db92bd3fe7c26bb2743cb020073d41a0a8c"
+    },
+    {
+      "name": "D72073-1-rgbd.zip",
+      "frames": 40,
+      "sha256": "fc9778c5a4e2046674cd092d9e27bb96534f1103ab14bef1e732ecb5679d3179"
+    },
+    {
+      "name": "D72073-2-rgbd.zip",
+      "frames": 52,
+      "sha256": "03f64731ded391b01cd965544789249519ea4949aff709b7124ee4bb48f3705c"
+    },
+    {
+      "name": "D72089-1-rgbd.zip",
+      "frames": 72,
+      "sha256": "f8a780407e0c2534f028ce4f35d73b9ec8e23bf48232585b5e156cdb251f2bea"
+    },
+    {
+      "name": "D72089-2-rgbd.zip",
+      "frames": 50,
+      "sha256": "a685e82ef004998aafd840f4ca881818a192b8e1ec4ee41643ba590d666b606d"
+    },
+    {
+      "name": "D72101-1-rgbd.zip",
+      "frames": 58,
+      "sha256": "036da257b4a9d27fc39ff3b1751e384eb9ebb2cfc8ef414ec15f04d9f14f90a2"
+    },
+    {
+      "name": "D72101-2-rgbd.zip",
+      "frames": 61,
+      "sha256": "c10e9571e344e699e6b393b8efea5e439fa8a2dd9e4456b687071104fc0595b1"
+    },
+    {
+      "name": "D72109-1-rgbd.zip",
+      "frames": 54,
+      "sha256": "0653df947eac62a95c54e9707a33a387c48a66d63659d68662d9be8e23cd1641"
+    },
+    {
+      "name": "D72109-2-rgbd.zip",
+      "frames": 48,
+      "sha256": "55a58f10ef444c4820466e859fcc14eb54127b40b45c5364d6695fc950189777"
+    },
+    {
+      "name": "D72133-1-rgbd.zip",
+      "frames": 56,
+      "sha256": "e356b409e20ab4da02ed4716788c2856281d687fe8a97640f551399d8832e88c"
+    },
+    {
+      "name": "D72133-2-rgbd.zip",
+      "frames": 66,
+      "sha256": "7201b6369a1c825ee29580cfa850f40da54550b9604e94db0d91a4be20574cf5"
+    },
+    {
+      "name": "D72161-1-rgbd.zip",
+      "frames": 58,
+      "sha256": "1ce3316623898a2ba6904b9b01748d8b3ee7ac8aa349b8c09f26ad3b2ca102e5"
+    },
+    {
+      "name": "D72161-2-rgbd.zip",
+      "frames": 60,
+      "sha256": "9ef6dbf492f2f46e2125b64cad0b949f70ce48636948b7fdc6ee1748a090fc24"
+    },
+    {
+      "name": "D72173-1-rgbd.zip",
+      "frames": 52,
+      "sha256": "da6eabbbd24e89c0d5f519d688239cf18532e0bfd32556abdd362735aa28659b"
+    },
+    {
+      "name": "D72173-2-rgbd.zip",
+      "frames": 40,
+      "sha256": "b14c5b0611a3347e5ef51273c0a46750ad5ccd1e5032e368d16e7454c8d57a3b"
+    },
+    {
+      "name": "D72197-1-rgbd.zip",
+      "frames": 52,
+      "sha256": "3e7d635c205b178b0e249596b2b899b29a0ed5efd97d7c9d8080dce0ef5e64e0"
+    },
+    {
+      "name": "D72197-2-rgbd.zip",
+      "frames": 54,
+      "sha256": "d71eef0fed45c21ab293ecaaa22131df0502e54de8512f5871a8d5620fc7876e"
+    },
+    {
+      "name": "D72221-1-rgbd.zip",
+      "frames": 58,
+      "sha256": "f648ca58b50ffb271b1b60e764acc004de2f9a46894d4d3ab6ed246fcd90ae03"
+    },
+    {
+      "name": "D72221-2-rgbd.zip",
+      "frames": 56,
+      "sha256": "726cf2669aecb9773b70b36fd6dc29f797b42cf3786776d9a64dbde17dc19142"
+    }
+  ]
+}

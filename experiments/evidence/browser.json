@@ -1,0 +1,276 @@
+{
+  "proof": [
+    {
+      "browser": "159.0.8154.113",
+      "webgl": "ANGLE (Intel, Intel(R) Arc(TM) Graphics (0x00007D55) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "name": "start",
+      "time": "00:00:00",
+      "fps": "5"
+    },
+    {
+      "name": "detour",
+      "time": "00:00:00",
+      "fps": "117"
+    },
+    {
+      "name": "follow",
+      "time": "00:00:02",
+      "fps": "120"
+    },
+    {
+      "name": "first-person",
+      "time": "00:00:02",
+      "fps": "97"
+    },
+    {
+      "name": "satellite",
+      "time": "00:00:02",
+      "fps": "118"
+    },
+    {
+      "name": "free",
+      "time": "00:00:02",
+      "fps": "119"
+    },
+    {
+      "name": "cinematic",
+      "time": "00:00:02",
+      "fps": "119"
+    },
+    {
+      "name": "sensors",
+      "time": "00:00:02",
+      "fps": "73"
+    },
+    {
+      "sensorPixels": 147456,
+      "validDepth": 105274
+    },
+    {
+      "name": "debug-map",
+      "time": "00:00:02",
+      "fps": "66"
+    },
+    {
+      "observationIsolation": "Full snapshots identical across all cameras and all three map views while paused"
+    },
+    {
+      "name": "settings",
+      "time": "00:01:00",
+      "fps": "75"
+    },
+    {
+      "name": "dashboard",
+      "time": "00:01:00",
+      "fps": "99"
+    },
+    {
+      "name": "benchmark",
+      "time": "00:01:00",
+      "fps": "116"
+    },
+    {
+      "pairedBenchmark": "32 rows, metric switch, invalid file, valid import, restore"
+    },
+    {
+      "name": "archive",
+      "time": "00:01:00",
+      "fps": "96"
+    },
+    {
+      "name": "incident",
+      "time": "00:01:00",
+      "fps": "69"
+    },
+    {
+      "inspection": "Orbited the captured hulls in 3D, scrubbed to the first pose and returned to the map"
+    },
+    {
+      "archive": "Read policy, evolution and failure journals, selected first record and replayed trajectory"
+    },
+    {
+      "name": "curriculum",
+      "time": "00:01:00",
+      "fps": "116"
+    },
+    {
+      "name": "policy",
+      "time": "00:01:00",
+      "fps": "116"
+    },
+    {
+      "name": "planners",
+      "time": "00:01:00",
+      "fps": "100"
+    },
+    {
+      "name": "failures",
+      "time": "00:01:00",
+      "fps": "100"
+    },
+    {
+      "name": "urban",
+      "time": "00:00:00",
+      "fps": "36"
+    },
+    {
+      "fixture": "Warehouse at launch",
+      "seed": 42,
+      "time": 0.1,
+      "patch": [
+        220,
+        190,
+        292,
+        240
+      ],
+      "pixels": 3600,
+      "medianAbsFloorErrorMm": 0.13732571762359314,
+      "p95AbsFloorErrorMm": 0.2768789113181125,
+      "maxAbsFloorErrorMm": 0.33450741655616234,
+      "cloudVertices": 112677
+    },
+    {
+      "name": "checkpoint-passage",
+      "time": "00:00:00",
+      "fps": "103"
+    },
+    {
+      "name": "passage-history",
+      "time": "00:00:01",
+      "fps": "115"
+    },
+    {
+      "name": "passages",
+      "time": "00:00:01",
+      "fps": "107"
+    },
+    {
+      "passageTrial": 54,
+      "measured": 3.230185072105409,
+      "reverse": 1.0794317722320557,
+      "exportedLocations": 312
+    },
+    {
+      "name": "passages-mobile",
+      "time": "00:00:01",
+      "fps": "118"
+    },
+    {
+      "name": "frontiers",
+      "time": "00:00:01",
+      "fps": "89"
+    },
+    {
+      "name": "frontiers-mobile",
+      "time": "00:00:01",
+      "fps": "92"
+    },
+    {
+      "frontierStudy": 66507,
+      "pairedRows": 360
+    },
+    {
+      "name": "desert-pair",
+      "time": "00:00:01",
+      "fps": "87"
+    },
+    {
+      "name": "coverage-history",
+      "time": "23:25:00",
+      "fps": "101"
+    },
+    {
+      "desertStart": 84300,
+      "observed": 639690,
+      "historyToggle": true
+    },
+    {
+      "name": "checkpoint-forest",
+      "time": "03:40:00",
+      "fps": "71"
+    },
+    {
+      "chaseView": "forest",
+      "orangePixels": 18725
+    },
+    {
+      "case": "forest",
+      "start": 13200,
+      "end": 13230.199999999999,
+      "goalGain": 1,
+      "observedGain": 248
+    },
+    {
+      "name": "checkpoint-rocks",
+      "time": "17:40:00",
+      "fps": "84"
+    },
+    {
+      "chaseView": "rocks",
+      "orangePixels": 4867
+    },
+    {
+      "case": "rocks",
+      "start": 63600,
+      "end": 63688.7,
+      "goalGain": 1,
+      "observedGain": 280
+    },
+    {
+      "name": "forest",
+      "time": "00:00:02",
+      "fps": "74"
+    },
+    {
+      "name": "desert",
+      "time": "00:00:01",
+      "fps": "47"
+    },
+    {
+      "name": "mountains",
+      "time": "00:00:01",
+      "fps": "52"
+    },
+    {
+      "name": "warehouse",
+      "time": "00:00:01",
+      "fps": "62"
+    },
+    {
+      "name": "ruins",
+      "time": "00:00:01",
+      "fps": "59"
+    },
+    {
+      "name": "snow",
+      "time": "00:00:01",
+      "fps": "88"
+    },
+    {
+      "name": "width-1366",
+      "time": "00:00:02",
+      "fps": "118"
+    },
+    {
+      "name": "width-1280",
+      "time": "00:00:02",
+      "fps": "118"
+    },
+    {
+      "name": "width-1024",
+      "time": "00:00:03",
+      "fps": "119"
+    },
+    {
+      "name": "width-390",
+      "time": "00:00:03",
+      "fps": "119"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "using deprecated parameters for the initialization function; pass a single object instead"
+  ]
+}

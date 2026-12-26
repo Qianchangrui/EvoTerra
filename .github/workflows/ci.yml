@@ -1,0 +1,59 @@
+name: Verify EvoTerra
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  engineering:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run verify:evidence
+      - run: npm run verify:vln-evidence
+      - run: npm run verify:world-evidence
+      - run: npm run vln -- --agent guided --baseline direct --suite quick --out .local/vln-ci
+      - run: npm run verify:vln -- .local/vln-ci
+      - run: npm run simulate -- --seed 42 --duration 30 --out .local/smoke
+      - run: npm run verify:run -- .local/smoke
+      - run: npm run simulate -- --resume experiments/evidence/passage.json.gz --duration 22.3 --out .local/passage
+      - run: npm run verify:run -- .local/passage
+      - if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium
+      - if: runner.os == 'Linux'
+        env:
+          BROWSER_CHANNEL: chromium
+        run: npm run test:browser
+      - if: runner.os == 'Linux'
+        env:
+          BROWSER_CHANNEL: chromium
+        run: npm run test:offline
+      - if: runner.os == 'Linux'
+        env:
+          BROWSER_CHANNEL: chromium
+        run: npm run test:vln-browser
+      - if: runner.os == 'Linux'
+        env:
+          BROWSER_CHANNEL: chromium
+        run: npm run test:world-browser
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostics-${{ matrix.os }}
+          path: .local/browser/
+          if-no-files-found: ignore

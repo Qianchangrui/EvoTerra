@@ -1,0 +1,247 @@
+{
+  "browser": "159.0.8154.113",
+  "python": true,
+  "screens": [
+    "field",
+    "review",
+    "studio",
+    "policy",
+    "changing",
+    "interrupted",
+    "three-scenes",
+    "history",
+    "phone",
+    "laptop"
+  ],
+  "series": {
+    "completed": 3,
+    "scored": 3,
+    "unscored": 0,
+    "successes": 3,
+    "reached": 3,
+    "sr": 1,
+    "osr": 1,
+    "spl": 0.9040635305007804,
+    "references": 3,
+    "ndtw": 0.6235426571629926,
+    "error": 1.0998891294172721,
+    "contactRate": 0,
+    "meters": 11.676666579529744,
+    "meanMs": 1.9334501587302853,
+    "failures": {}
+  },
+  "checked": [
+    {
+      "id": "world-20261226T063637136Z-e1256b0a",
+      "actions": 60,
+      "ticks": 1800,
+      "plans": 60,
+      "images": 0,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063634241Z-dc9df73d",
+      "actions": 12,
+      "ticks": 360,
+      "plans": 12,
+      "images": 24,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063631571Z-30656d09",
+      "actions": 12,
+      "ticks": 360,
+      "plans": 12,
+      "images": 24,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063628586Z-f00942ab",
+      "actions": 2,
+      "ticks": 60,
+      "plans": 2,
+      "images": 0,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063628089Z-1af6059b",
+      "actions": 2,
+      "ticks": 60,
+      "plans": 2,
+      "images": 0,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063627552Z-3b3d2d23",
+      "actions": 2,
+      "ticks": 60,
+      "plans": 2,
+      "images": 0,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063627010Z-603c02b7",
+      "actions": 2,
+      "ticks": 60,
+      "plans": 2,
+      "images": 0,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063626493Z-de8a6f76",
+      "actions": 2,
+      "ticks": 60,
+      "plans": 2,
+      "images": 0,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063626013Z-141a751a",
+      "actions": 2,
+      "ticks": 60,
+      "plans": 2,
+      "images": 0,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063623354Z-66f97f82",
+      "actions": 2,
+      "ticks": 60,
+      "plans": 2,
+      "images": 0,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063622830Z-3b2ca0ba",
+      "actions": 2,
+      "ticks": 60,
+      "plans": 2,
+      "images": 0,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063622300Z-c76a17fc",
+      "actions": 2,
+      "ticks": 60,
+      "plans": 2,
+      "images": 0,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063620236Z-a57b69b3",
+      "actions": 1,
+      "ticks": 90,
+      "plans": 0,
+      "images": 0,
+      "lasers": 0,
+      "success": null
+    },
+    {
+      "id": "world-20261226T063619327Z-79df7328",
+      "actions": 3,
+      "ticks": 90,
+      "plans": 3,
+      "images": 6,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063618495Z-abb7bf8b",
+      "actions": 3,
+      "ticks": 90,
+      "plans": 3,
+      "images": 6,
+      "lasers": 0,
+      "success": false
+    },
+    {
+      "id": "world-20261226T063613934Z-ef051377",
+      "actions": 34,
+      "ticks": 1140,
+      "plans": 34,
+      "images": 30,
+      "lasers": 0,
+      "success": true
+    },
+    {
+      "id": "world-20261226T063610800Z-9ef46035",
+      "actions": 30,
+      "ticks": 1020,
+      "plans": 30,
+      "images": 30,
+      "lasers": 0,
+      "success": true
+    },
+    {
+      "id": "world-20261226T063607356Z-bf16f47d",
+      "actions": 31,
+      "ticks": 1050,
+      "plans": 31,
+      "images": 28,
+      "lasers": 0,
+      "success": true
+    },
+    {
+      "id": "world-20261226T063604818Z-70eda0bd",
+      "actions": 13,
+      "ticks": 450,
+      "plans": 13,
+      "images": 26,
+      "lasers": 0,
+      "success": true
+    },
+    {
+      "id": "world-20261226T063602170Z-1de194c0",
+      "actions": 14,
+      "ticks": 480,
+      "plans": 14,
+      "images": 28,
+      "lasers": 0,
+      "success": true
+    },
+    {
+      "id": "world-20261226T063557191Z-54acc0ab",
+      "actions": 31,
+      "ticks": 1050,
+      "plans": 31,
+      "images": 28,
+      "lasers": 0,
+      "success": true
+    },
+    {
+      "id": "world-20261226T063548652Z-289f8028",
+      "actions": 9,
+      "ticks": 330,
+      "plans": 9,
+      "images": 9,
+      "lasers": 4,
+      "success": false
+    }
+  ],
+  "ids": [
+    "world-20261226T063548652Z-289f8028",
+    "world-20261226T063557191Z-54acc0ab",
+    "world-20261226T063602170Z-1de194c0",
+    "world-20261226T063604818Z-70eda0bd",
+    "world-20261226T063613934Z-ef051377",
+    "world-20261226T063619327Z-79df7328",
+    "world-20261226T063620236Z-a57b69b3",
+    "world-20261226T063628586Z-f00942ab",
+    "world-20261226T063631571Z-30656d09",
+    "world-20261226T063634241Z-dc9df73d",
+    "world-20261226T063637136Z-e1256b0a"
+  ],
+  "errors": []
+}

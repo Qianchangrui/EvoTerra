@@ -1,0 +1,5 @@
+name,signature,exitSearch,initial,firstAction,firstArrival,maxDisplacement,maxSteering,displacement,area,goals,contacts,failures,resets
+"pinned","289d65f7d49cc0499fe1bcd8e73919307c0af1ac9519224abd97e1c2cbf94af9","false","63600","pivot and change frontier","61.7","34.63502410419756","0","32.562811139224586","799","2","8","14","0"
+"pinned","289d65f7d49cc0499fe1bcd8e73919307c0af1ac9519224abd97e1c2cbf94af9","true","63600","Traverse sensed exit and rescan","81.5","39.886992774557164","0","39.886992774557164","559","3","2","9","0"
+"forest","e4fdd7bb9cff3ed896496306fa064637c068c9831ef0956b05a5324b156e03a9","false","13200","pivot and change frontier","","0.1609112921921411","0","0.000030517578125","0","0","7","25","0"
+"forest","e4fdd7bb9cff3ed896496306fa064637c068c9831ef0956b05a5324b156e03a9","true","13200","Crab steer toward sensed side opening","29.9","42.784338632046186","1.5707963267948966","41.59884477438846","516","5","2","6","0"

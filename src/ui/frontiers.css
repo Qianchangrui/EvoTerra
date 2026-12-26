@@ -1,0 +1,190 @@
+.frontierStudy {
+  color: #d8e4e3;
+  font-size: 12px;
+}
+.frontierTop,
+.frontierTime,
+.frontierNumbers,
+.frontierFoot,
+.frontierControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.frontierTop,
+.frontierFoot {
+  justify-content: space-between;
+}
+.frontierTop span {
+  color: var(--green);
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+}
+.dialog .frontierTop h3 {
+  font:
+    560 18px/1.25 Space,
+    Inter,
+    sans-serif;
+  margin: 4px 0 0;
+}
+.frontierTop select {
+  font-size: 12px;
+  max-width: 100%;
+}
+.frontierPlot {
+  background: #0e161a;
+  border: 1px solid var(--bd);
+  padding: 13px 16px 9px;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.frontierPlot > svg {
+  display: block;
+  width: 100%;
+  height: clamp(88px, calc(16vh - 18px), 121px);
+  cursor: crosshair;
+}
+.frontierControls button,
+.frontierTime button,
+.frontierFoot button {
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 6px 10px;
+}
+.frontierControls button[aria-pressed="true"] {
+  background: #c7f8881a;
+  color: var(--lime);
+}
+.frontierNumbers {
+  margin: 14px 5px 0;
+  gap: 6px 34px;
+}
+.frontierNumbers > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.frontierNumbers > span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+.frontierNumbers b {
+  font:
+    550 18px Space,
+    Inter,
+    sans-serif;
+  color: #f0f6f4;
+  font-variant-numeric: tabular-nums;
+}
+.frontierNumbers i {
+  width: 14px;
+  border-top: 2px solid currentColor;
+}
+.frontierNumbers div:first-child i {
+  border-top-style: dashed;
+}
+.frontierTime {
+  flex-wrap: nowrap;
+  color: var(--muted);
+  gap: 12px;
+}
+.frontierTime input {
+  min-width: 40px;
+  flex: 1;
+}
+.frontierTime button {
+  padding: 5px;
+  color: #ecf9f4;
+  min-width: 108px;
+}
+.frontierTime button:hover,
+.frontierControls button:hover {
+  background: #ffffff0c;
+}
+.frontierSummary table {
+  font-variant-numeric: tabular-nums;
+  margin-block: 6px;
+}
+.frontierSummary th,
+.frontierSummary td {
+  padding-block: 7px;
+}
+.frontierSummary th:not(:first-child),
+.frontierSummary td:not(:first-child) {
+  text-align: right;
+}
+.frontierFoot {
+  border-top: 1px solid var(--bd);
+  padding-top: 12px;
+}
+.frontierFoot b,
+.frontierFoot a {
+  color: var(--lime);
+}
+.frontierFoot a {
+  text-underline-offset: 3px;
+  margin-right: 16px;
+}
+.frontierFoot button {
+  gap: 7px;
+  border: 1px solid var(--bd);
+  color: #eef6f5;
+}
+.frontierFoot button:hover {
+  background: #ffffff0a;
+}
+.frontierFoot svg {
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 600px) {
+  .frontierPlot {
+    padding-inline: 8px;
+  }
+  .frontierControls {
+    gap: 3px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .frontierControls button {
+    padding-inline: 4px;
+  }
+  .frontierNumbers {
+    margin-left: 0;
+    gap: 4px 16px;
+  }
+  .frontierNumbers > span {
+    display: none;
+  }
+  .frontierNumbers > div {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .frontierNumbers b {
+    font-size: 14px;
+  }
+  .frontierNumbers i {
+    width: 9px;
+  }
+  .frontierSummary table {
+    font-size: 10px;
+    table-layout: fixed;
+  }
+  .frontierSummary td,
+  .frontierSummary th {
+    padding-inline: 3px;
+    white-space: normal;
+    line-height: 1.4;
+  }
+  .frontierSummary th:first-child {
+    width: 15%;
+  }
+  .frontierSummary th:nth-child(3) {
+    width: 23%;
+  }
+}

@@ -1,0 +1,399 @@
+{
+  "started": "2026-12-25T14:09:48.882Z",
+  "passed": 59,
+  "failed": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "suite": "autonomy.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "1–3 · selects its own goal, senses a new collidable obstruction and repairs to the same goal",
+          "status": "passed",
+          "durationMs": 622.4621000000002
+        },
+        {
+          "name": "2 · chooses a detour around a static crate before its first command",
+          "status": "passed",
+          "durationMs": 196.47989999999982
+        },
+        {
+          "name": "4, 8–9 · physical cul-de-sacs cause a reverse and increase targeted narrow draws only when enabled",
+          "status": "passed",
+          "durationMs": 565.3822
+        },
+        {
+          "name": "short frontal returns alone do not constitute a narrow passage",
+          "status": "passed",
+          "durationMs": 27.643999999999778
+        },
+        {
+          "name": "5, 10–11 · continuous physical travel crosses stream boundaries, updates and restores learning",
+          "status": "passed",
+          "durationMs": 2146.8511
+        },
+        {
+          "name": "7 · observation boundary and occluded wall",
+          "status": "passed",
+          "durationMs": 37.90650000000005
+        },
+        {
+          "name": "learning cannot farm a high reward by stopping",
+          "status": "passed",
+          "durationMs": 0.35609999999996944
+        }
+      ]
+    },
+    {
+      "suite": "boundary.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "restored moving geometry agrees with its collider and is not rewound on stream refresh",
+          "status": "passed",
+          "durationMs": 497.91750000000025
+        },
+        {
+          "name": "replaceable policy receives observations only, cannot overwrite the simulator's packet and has bounded commands",
+          "status": "passed",
+          "durationMs": 152.8769000000002
+        },
+        {
+          "name": "weather and dropout change real observations; encoder mode accumulates pose error",
+          "status": "passed",
+          "durationMs": 87.71770000000015
+        },
+        {
+          "name": "encoder drift keeps the belief display centered on its own estimate",
+          "status": "passed",
+          "durationMs": 39.82049999999981
+        },
+        {
+          "name": "temporary belief expires; compressed masks retain revisits",
+          "status": "passed",
+          "durationMs": 46.26870000000008
+        },
+        {
+          "name": "invalid imports rejected and a round trip preserves counters",
+          "status": "passed",
+          "durationMs": 162.51320000000032
+        },
+        {
+          "name": "full reset of policy and curriculum retains historical failure evidence",
+          "status": "passed",
+          "durationMs": 430.08989999999994
+        },
+        {
+          "name": "an inverted chassis must settle before a scored upright reset",
+          "status": "passed",
+          "durationMs": 118.61779999999999
+        }
+      ]
+    },
+    {
+      "suite": "camera.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "the chase view clears a pine crown even when its thin trunk misses the camera",
+          "status": "passed",
+          "durationMs": 4.648400000000038
+        }
+      ]
+    },
+    {
+      "suite": "comparison.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "dashboard recomputes comparable quantities from all held-out rows",
+          "status": "passed",
+          "durationMs": 6.95799999999997
+        },
+        {
+          "name": "benchmark reader rejects unpaired, unfrozen or inconsistent results",
+          "status": "passed",
+          "durationMs": 17.77520000000004
+        }
+      ]
+    },
+    {
+      "suite": "frontiers.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "the history bit handles negative coordinates, sign bits and separate wheel planes",
+          "status": "passed",
+          "durationMs": 5.374299999999948
+        },
+        {
+          "name": "historical gain can change a goal but never opens a route through an evicted cell",
+          "status": "passed",
+          "durationMs": 238.60810000000015
+        },
+        {
+          "name": "history is a bounded read-only viewer crop and persists separately from its score option",
+          "status": "passed",
+          "durationMs": 335.22669999999994
+        }
+      ]
+    },
+    {
+      "suite": "generate.unit.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "world/generate preserves connected exits on a dense retest after three bulk thinning rounds",
+          "status": "passed",
+          "durationMs": 41.68830000000003
+        },
+        {
+          "name": "world/generate places obstacles on terrain height and computes signed-zero AABB clearance",
+          "status": "passed",
+          "durationMs": 0.9756999999999607
+        },
+        {
+          "name": "world/generate validates chunk traversability accurately on open vs sealed chunks",
+          "status": "passed",
+          "durationMs": 3.827600000000075
+        },
+        {
+          "name": "world/generate generates deterministic chunks, preserves spawn clearance at (0,0), and stays within chunk bounds",
+          "status": "passed",
+          "durationMs": 30.28819999999996
+        },
+        {
+          "name": "world/generate supports all 5 challenge recipes on non-origin chunks while preserving connectivity",
+          "status": "passed",
+          "durationMs": 13.855999999999995
+        }
+      ]
+    },
+    {
+      "suite": "journal.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "archive viewer reads the first and last recorded rows of each headless journal",
+          "status": "passed",
+          "durationMs": 23.185299999999984
+        },
+        {
+          "name": "reader indexes UTF-8 bytes, CRLFs and records straddling blocks",
+          "status": "passed",
+          "durationMs": 15.40569999999991
+        },
+        {
+          "name": "invalid journal rows fail locally without loading them into the simulator",
+          "status": "passed",
+          "durationMs": 4.834600000000023
+        }
+      ]
+    },
+    {
+      "suite": "land.unit.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "terrain/land anchors origin to the configured biome and flattens the immediate spawn basin",
+          "status": "passed",
+          "durationMs": 12.098199999999906
+        },
+        {
+          "name": "terrain/land normalizes 4-corner biome blend weights and picks the dominant biome",
+          "status": "passed",
+          "durationMs": 3.7391000000000076
+        },
+        {
+          "name": "terrain/land generates seamless chunk meshes with matching boundary vertices across adjacent chunks",
+          "status": "passed",
+          "durationMs": 253.85399999999993
+        },
+        {
+          "name": "terrain/land keeps Warehouse flat inside its pure biome region and bounds road/surface friction",
+          "status": "passed",
+          "durationMs": 3.8034000000000106
+        }
+      ]
+    },
+    {
+      "suite": "math.unit.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "core/math clamps, mixes, and smoothsteps values accurately",
+          "status": "passed",
+          "durationMs": 3.4166000000000167
+        },
+        {
+          "name": "core/math computes planar geometry and wraps angles consistently",
+          "status": "passed",
+          "durationMs": 0.85349999999994
+        },
+        {
+          "name": "core/math performs 3D vector arithmetic and quaternion rotations while preserving length",
+          "status": "passed",
+          "durationMs": 1.7830999999999904
+        },
+        {
+          "name": "core/math produces deterministic hashes, uniform PRNG streams, and C1-continuous value noise",
+          "status": "passed",
+          "durationMs": 49.448800000000006
+        },
+        {
+          "name": "core/math maintains bounded history buffers and formats simulation clocks",
+          "status": "passed",
+          "durationMs": 0.6032000000000153
+        }
+      ]
+    },
+    {
+      "suite": "passages.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "a controlled fifth start inherits four scored widths and no commands or map from the new drive",
+          "status": "passed",
+          "durationMs": 246.1567
+        },
+        {
+          "name": "targeted physical gaps follow the measured widths, survive reload and stay within practice limits",
+          "status": "passed",
+          "durationMs": 145.20929999999998
+        },
+        {
+          "name": "invalid measured or generated widths and invalid transfer origins fail before physics initialization",
+          "status": "passed",
+          "durationMs": 20.864700000000084
+        }
+      ]
+    },
+    {
+      "suite": "physics.unit.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "physics/engine settles the 6-wheel chassis onto flat ground with all wheels in contact and upright pose",
+          "status": "passed",
+          "durationMs": 101.72180000000003
+        },
+        {
+          "name": "physics/engine accelerates, brakes, steers differentially, and tracks energy consumption",
+          "status": "passed",
+          "durationMs": 49.84199999999987
+        },
+        {
+          "name": "physics/engine exhibits higher slip and lower ground acceleration on ice than on dry concrete",
+          "status": "passed",
+          "durationMs": 40.130300000000034
+        },
+        {
+          "name": "physics/engine manages chunk/obstacle lifecycles, raycasts, collisions, snapshots, and rollover recovery",
+          "status": "passed",
+          "durationMs": 33.61789999999996
+        }
+      ]
+    },
+    {
+      "suite": "planners.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "incremental D* Lite repairs changed edges, including diagonal corners and moving starts",
+          "status": "passed",
+          "durationMs": 195.06680000000006
+        },
+        {
+          "name": "no diagonal corner cutting",
+          "status": "passed",
+          "durationMs": 1.0321999999998752
+        }
+      ]
+    },
+    {
+      "suite": "protocol.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "a reserved seed starts its assigned biome and cannot enable training via a manual config",
+          "status": "passed",
+          "durationMs": 662.9424999999999
+        },
+        {
+          "name": "12,17 · disjoint seeds and greedy evaluation without mutation for A–D",
+          "status": "passed",
+          "durationMs": 2763.6286999999998
+        }
+      ]
+    },
+    {
+      "suite": "recovery.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "an exit requires known ground and current scan clearance and preserves braking",
+          "status": "passed",
+          "durationMs": 171.14179999999988
+        },
+        {
+          "name": "a recorded two-boulder stall is cleared by driving an observed rear exit",
+          "status": "passed",
+          "durationMs": 2262.8206
+        },
+        {
+          "name": "transverse recovery uses steering and wheel contact to leave the recorded log trap",
+          "status": "passed",
+          "durationMs": 705.5317999999997
+        },
+        {
+          "name": "maneuver completion and exploration after 30 s have separate denominators",
+          "status": "passed",
+          "durationMs": 1.0815999999995256
+        },
+        {
+          "name": "a JSON restart retains pending follow-up and joins it to the correct failure",
+          "status": "passed",
+          "durationMs": 945.5468000000001
+        },
+        {
+          "name": "streamed recovery and curriculum records agree with the simulator at shutdown",
+          "status": "passed",
+          "durationMs": 2061.1778999999997
+        }
+      ]
+    },
+    {
+      "suite": "rgbd.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "RGB-D uses camera-axis depth and pixel centers with a column-major transform",
+          "status": "passed",
+          "durationMs": 5.3881000000000085
+        },
+        {
+          "name": "binary PLY has one 15-byte colored vertex per valid pixel",
+          "status": "passed",
+          "durationMs": 1.7452000000000112
+        }
+      ]
+    },
+    {
+      "suite": "stream.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "seed repeatability, biome clearance and shared mesh borders",
+          "status": "passed",
+          "durationMs": 86.77189999999996
+        },
+        {
+          "name": "bounded streamed physics, revisits and safe temporary obstacles",
+          "status": "passed",
+          "durationMs": 384.4432999999999
+        }
+      ]
+    }
+  ]
+}

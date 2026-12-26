@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.local/
+experiments/runs/
+playwright-report/
+test-results/
+*.log
+*.tsbuildinfo
+.DS_Store
+.env*
+!.env.example
+algorithms/vln/*
+!algorithms/vln/README.md
+algorithms/evaluators/*
+!algorithms/evaluators/README.md
+__pycache__/
+*.pyc

@@ -1,0 +1,408 @@
+{
+  "primaryViewport": [
+    1440,
+    960
+  ],
+  "repeatViewport": [
+    1500,
+    988
+  ],
+  "quality": "Medium",
+  "browser": "159.0.8154.113",
+  "ms": 100659,
+  "repeatArchive": {
+    "trials": 24,
+    "actions": 987,
+    "ticks": 32370,
+    "plans": 987,
+    "images": 908,
+    "lasers": 0,
+    "sha256": "6814ae836f28de399c7b5ed459f5583b19ef72b115da7ecd10b165b8beb1a288"
+  },
+  "checks": [
+    {
+      "role": "candidate",
+      "first": "world-20261226T054526983Z-93bf3a77",
+      "repeat": "world-20261226T060730671Z-36ccc19e",
+      "decisions": 13,
+      "predictionHash": "e3f35e351b1e004c7efef0bf664f33c17e3cc4afde363f5004d233f5d17b193d",
+      "tripHash": "c39839b22e31fc644c1d202d5c09cea1091f5612fbaddc370d7721107daa560e"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054526983Z-93bf3a77",
+      "repeat": "world-20261226T060730671Z-36ccc19e",
+      "decisions": 17,
+      "predictionHash": "690217153f87d95895d008b8e5b865fac10fad9ca6afe95bd31cc8a1063e8a6c",
+      "tripHash": "6aac5a2a401e0d4499dabdf3f02b797ae9142e8ef93d8800d65c4462d3a14e53"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054530290Z-91865cf2",
+      "repeat": "world-20261226T060734616Z-9196023e",
+      "decisions": 16,
+      "predictionHash": "9de7d15058654cb32941dc1b10126c1dca71f5d01a9bd8c216f0f2f5f5e9f9fe",
+      "tripHash": "1747f2e9fbcd11fc8efa429016af2a63bf94b7a097a3476f099283ae31ad4427"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054530290Z-91865cf2",
+      "repeat": "world-20261226T060734616Z-9196023e",
+      "decisions": 19,
+      "predictionHash": "04deb82db2068e3d7b78b0faefc4403f5790a10185f2b33aedabed00ca0e004c",
+      "tripHash": "324d529349ae0822d6b471847000a3f83079965bcf9a95c5379767350fdf4d9a"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054533530Z-7b07a3cf",
+      "repeat": "world-20261226T060738660Z-f5d21f67",
+      "decisions": 22,
+      "predictionHash": "c47d15f9ed2a3adda0b37c335cb7c4f1a46c6635823094569134ba3371798174",
+      "tripHash": "5c5ff8b9085169a393a7062a46d96be31ad7b3575fd577c1fac0ab66e222cc3e"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054533530Z-7b07a3cf",
+      "repeat": "world-20261226T060738660Z-f5d21f67",
+      "decisions": 27,
+      "predictionHash": "b8f09ec979e795689a3bacd2799325096ca0cd2dfc775776e06040a042dbbfa7",
+      "tripHash": "f52f86ed211a5338c02881a33d93e998356ce57deac904d32b0ac2e08d018c54"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054537590Z-f21bf073",
+      "repeat": "world-20261226T060743577Z-43909ba2",
+      "decisions": 13,
+      "predictionHash": "328378d18c9cf3dd27c40a313d921c2e74fbfcd5b4105c0c9f51215f0d2b6076",
+      "tripHash": "356d3c41b5281cbff110200fd184731e6893efa32e17dcc8bc0735c8e5ff81fb"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054537590Z-f21bf073",
+      "repeat": "world-20261226T060743577Z-43909ba2",
+      "decisions": 17,
+      "predictionHash": "a5fe4ae67016bee8814f0089fd068f2de89c58d52958031080638dda2fdae916",
+      "tripHash": "0d803d05f419984c40eecdf4a98f0a84f5bfee722aff385979c61e4065089b46"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054540336Z-159d81b4",
+      "repeat": "world-20261226T060747111Z-799851cd",
+      "decisions": 17,
+      "predictionHash": "32675c8751150718ee20d94d4d61d8eedde2b3842cbeb05a391f00a11cb8b824",
+      "tripHash": "388f0456834bef00ad3d68cba5cebf645fb2e46827d42ecabad26c27b31c0c33"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054540336Z-159d81b4",
+      "repeat": "world-20261226T060747111Z-799851cd",
+      "decisions": 19,
+      "predictionHash": "14c6a29c0fce5a5f11503434c61cc3c018780d898787182bfda193d68e514bf0",
+      "tripHash": "33f5ed03547d70e9063b2c6a30ba61d1cc3cc4af1a839a5fd44f535e090a57ea"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054543544Z-00ed15d8",
+      "repeat": "world-20261226T060750991Z-12f5adbc",
+      "decisions": 22,
+      "predictionHash": "14ecb89ac72c5358186aee488441c3ab1a7a5f40dd1ae21b68b284138a41eacb",
+      "tripHash": "8a8b7a6c9a57ab2efcc420186fbe4dca15e68c37501ce7e3e2b8c1625149b5b0"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054543544Z-00ed15d8",
+      "repeat": "world-20261226T060750991Z-12f5adbc",
+      "decisions": 27,
+      "predictionHash": "b8f09ec979e795689a3bacd2799325096ca0cd2dfc775776e06040a042dbbfa7",
+      "tripHash": "f52f86ed211a5338c02881a33d93e998356ce57deac904d32b0ac2e08d018c54"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054547685Z-2449f789",
+      "repeat": "world-20261226T060755557Z-17c0f2e7",
+      "decisions": 13,
+      "predictionHash": "3c5bf2336a517941c43460a1fb0f6257447f38e141bb0f1514512f117072c0c3",
+      "tripHash": "c39839b22e31fc644c1d202d5c09cea1091f5612fbaddc370d7721107daa560e"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054547685Z-2449f789",
+      "repeat": "world-20261226T060755557Z-17c0f2e7",
+      "decisions": 17,
+      "predictionHash": "690217153f87d95895d008b8e5b865fac10fad9ca6afe95bd31cc8a1063e8a6c",
+      "tripHash": "6aac5a2a401e0d4499dabdf3f02b797ae9142e8ef93d8800d65c4462d3a14e53"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054550425Z-f90eb7a8",
+      "repeat": "world-20261226T060758606Z-147008c5",
+      "decisions": 16,
+      "predictionHash": "ec874d09b10f9cd39cb1d14aa434efa82117178ef5de5221d8f83b034adade6e",
+      "tripHash": "1747f2e9fbcd11fc8efa429016af2a63bf94b7a097a3476f099283ae31ad4427"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054550425Z-f90eb7a8",
+      "repeat": "world-20261226T060758606Z-147008c5",
+      "decisions": 19,
+      "predictionHash": "04deb82db2068e3d7b78b0faefc4403f5790a10185f2b33aedabed00ca0e004c",
+      "tripHash": "b0165de6eaee2a8fcb9de64076cfd6ec63bdb6d123ed8d283f79a424d5602f56"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054557471Z-ef800fcc",
+      "repeat": "world-20261226T060801982Z-2c142f70",
+      "decisions": 14,
+      "predictionHash": "77262fa7a88832ad73b70957b23579ef27335ce27c410dd73462356fb3b9692f",
+      "tripHash": "f4ec6f788a6b75b7cab552b14e9c315864a7c25e1c82b2f9672d7dce18c49811"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054557471Z-ef800fcc",
+      "repeat": "world-20261226T060801982Z-2c142f70",
+      "decisions": 17,
+      "predictionHash": "3ff7e0cf4ba87b68c990a2cba4446fd9c50eeaf8206f200410e21edb49aeefd4",
+      "tripHash": "4f541c80923da0b7074e1414bebc4ceb5efd862fe0a4f8d45bcd1c6ac2b4f84b"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054600798Z-58547d1b",
+      "repeat": "world-20261226T060805131Z-e4fe8149",
+      "decisions": 25,
+      "predictionHash": "3de5243734beadaf500cf2bac68345d38750589861c8e4c060687280386627c5",
+      "tripHash": "40e7a63144dec60f868ed524a4bbe05a0ae6576e671bb3f3d490b542d6405549"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054600798Z-58547d1b",
+      "repeat": "world-20261226T060805131Z-e4fe8149",
+      "decisions": 21,
+      "predictionHash": "8d5a61d59942e1505607641c4dad81b2596abdd66e0d93fa0dab7c0fd30f2503",
+      "tripHash": "996a8bb5e1c0ff4b86fe0d3eeca0302d799890fb34eb39d35a2db9f9d635cc6f"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054605045Z-3903b682",
+      "repeat": "world-20261226T060809958Z-3205226e",
+      "decisions": 30,
+      "predictionHash": "406665c589e39848d314c622267b04780a524dec939657d1f5a4fb241d269c60",
+      "tripHash": "5df47435e068f07cb2c770b438ae1ab60f88aed9fcbef134109665d6f0e486cd"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054605045Z-3903b682",
+      "repeat": "world-20261226T060809958Z-3205226e",
+      "decisions": 32,
+      "predictionHash": "8607664a8b3dac72783fcf8078bebe74dc14aa1e3b6c3740a23b14d6e3da791a",
+      "tripHash": "5019d9ca1b414b2180a648167e813581f8c88b35773d3f881de6a6a7aa105e97"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054610182Z-1bdd4593",
+      "repeat": "world-20261226T060815709Z-2fea2283",
+      "decisions": 14,
+      "predictionHash": "a8277904b556cc3bc5255b85899c21870baf7d94510e355984577c8e45aaaff8",
+      "tripHash": "918b1116205c3edd6f677cde9b92af7855e6a29023462eedc0b613ccb3b8f5e8"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054610182Z-1bdd4593",
+      "repeat": "world-20261226T060815709Z-2fea2283",
+      "decisions": 17,
+      "predictionHash": "231791c6a7f3662bf5213913a8274694b3400edecf4cb1f865dbf2cdb7d7498b",
+      "tripHash": "b719358c6f98edb40ea9a651764fc3630730373fe66b3c24bea492a77e0e84da"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054613241Z-5cbd3dfa",
+      "repeat": "world-20261226T060819022Z-a9c195e8",
+      "decisions": 9,
+      "predictionHash": "7113e0366959da065820685ec41cd0aa804f5cea9b876d0dd84f368c5ba20a4b",
+      "tripHash": "72d702d7f1b3ad14a2385371a951d8609ec9297d6c2b7970019d550cf50801cf"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054613241Z-5cbd3dfa",
+      "repeat": "world-20261226T060819022Z-a9c195e8",
+      "decisions": 9,
+      "predictionHash": "80f99bc1024e3a1a886476c7ee74c93c221ca7bfcd1525c6d5f9ddca4c22e0e9",
+      "tripHash": "130e223aafce5d65529b48398f32a45560207908f2ec616599c6a5e80ef80815"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054615366Z-37f41382",
+      "repeat": "world-20261226T060821400Z-a57e9eca",
+      "decisions": 20,
+      "predictionHash": "b2e42bf79934ccedc8abcaaf3cfef1854b7c23efeb3dd57d3c2b46ed044d81f5",
+      "tripHash": "3b35049dc2a47564b6b2015e64d3501e8191875a511a4ab4b7b35fbb5e330dd3"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054615366Z-37f41382",
+      "repeat": "world-20261226T060821400Z-a57e9eca",
+      "decisions": 23,
+      "predictionHash": "87a6c614019f1c7b5d6620528db632eff3f02c4200ab997249201b81bf7bd635",
+      "tripHash": "b70e8726953dcd11faf75d89bca37a0e12662dec541a339c1ec505b426db1035"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054619332Z-8b9fddb8",
+      "repeat": "world-20261226T060825703Z-5ae205bc",
+      "decisions": 13,
+      "predictionHash": "624fdb161c8c830da6c6328b13e6966613bb955272b59589eca8e546bf0de659",
+      "tripHash": "8bccce2ef41a9a605ab3b068d6787e351ce3e66341b7187264546a94282034e9"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054619332Z-8b9fddb8",
+      "repeat": "world-20261226T060825703Z-5ae205bc",
+      "decisions": 15,
+      "predictionHash": "4b163ea0986b76bb7d5742b66622e47fda2709e679a57592aab52b812e68b7d2",
+      "tripHash": "b03190534b01092429384f59c53e60117692e91fb31d8540a2dff5365abf8800"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054622226Z-f7aa1dd6",
+      "repeat": "world-20261226T060828744Z-a3e565bd",
+      "decisions": 18,
+      "predictionHash": "97c2ceefac0d8cc5b2544f7c472f55add03935d4a041abd2701332bab8f67458",
+      "tripHash": "4bf92f79e3e5a556d95fbc4db2f84b9d2233cb20425f1e454b702c34da8df4a5"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054622226Z-f7aa1dd6",
+      "repeat": "world-20261226T060828744Z-a3e565bd",
+      "decisions": 21,
+      "predictionHash": "713ba2cef39098bb9dc44613e12e83d1e1bd44c3b119874340cc5a393a0c8d5d",
+      "tripHash": "a9600ea2d3cf9bca27fedf2f85812317d1ef6c54c01f2b704f0992ca5af783c8"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054630866Z-9dd7f6bc",
+      "repeat": "world-20261226T060832725Z-9d0fce41",
+      "decisions": 14,
+      "predictionHash": "591a7fe525a92d442b041573ab7b1230384cc23091ba2dfb5106558d012e66c3",
+      "tripHash": "6cba9f4dd62a4971b2013e0ecfd6879e4ec22b286e9e91a52948c94481456083"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054630866Z-9dd7f6bc",
+      "repeat": "world-20261226T060832725Z-9d0fce41",
+      "decisions": 17,
+      "predictionHash": "3ff7e0cf4ba87b68c990a2cba4446fd9c50eeaf8206f200410e21edb49aeefd4",
+      "tripHash": "92799a604577127144be4f4434b840139bfe774caadf2e39c5e1e40f6a9935c9"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054634411Z-c26e151d",
+      "repeat": "world-20261226T060836199Z-53030dcf",
+      "decisions": 17,
+      "predictionHash": "8ec4e73b26e8d0fe7eb58060ae35b744787a5b9ab72d0166e659616b32836482",
+      "tripHash": "28cb793c973bb705577d0c5098da9f1c8e5047163fd0813016d7fe1f6d70e37e"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054634411Z-c26e151d",
+      "repeat": "world-20261226T060836199Z-53030dcf",
+      "decisions": 19,
+      "predictionHash": "c6bbcc4b3d8fe873401a7c6e23f10b7720572c333ca828bb0204e57181867adf",
+      "tripHash": "8753e4d3b8ce0377f4c281c54a4836327e092f3b236c86c7a7c0fde00a822084"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054637879Z-8390acce",
+      "repeat": "world-20261226T060839886Z-aaa5f945",
+      "decisions": 64,
+      "predictionHash": "4fc11d2284f8019770c80e5b96bd1726a0318b0379b74f9a205d49d00536286f",
+      "tripHash": "a32f2dae339c79090b88fbf74c8740dd860d81621fa67d0bb1fb8ee45e11d980"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054637879Z-8390acce",
+      "repeat": "world-20261226T060839886Z-aaa5f945",
+      "decisions": 64,
+      "predictionHash": "41a30142c43da7381cdb9e94c9721b5ce435046cc30f053d51e68cb7650a5013",
+      "tripHash": "5a1bb32afc4f45bfed8c9f29f8a7bdc4b8141ebada6616892034f4fc90e857cb"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054647660Z-ccf00e28",
+      "repeat": "world-20261226T060851007Z-4496e9b0",
+      "decisions": 14,
+      "predictionHash": "141d944986dab2a21511fdf5789a067ef67d3025762cd6715addf61caa170835",
+      "tripHash": "9be6342dc3a9bb6dee766c7388808839494e4a80e6a1fae409c306a522f9b2ac"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054647660Z-ccf00e28",
+      "repeat": "world-20261226T060851007Z-4496e9b0",
+      "decisions": 16,
+      "predictionHash": "debd7547ffc2a9e4851e7dddc3f2e2b92dc96bc52f2261b0202ced1f7338c287",
+      "tripHash": "91711d0eb1e316e2795ab83c82701372d0c210e1323fe5d99d9dd627531b5d63"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054650534Z-c276fefd",
+      "repeat": "world-20261226T060854175Z-88d80110",
+      "decisions": 16,
+      "predictionHash": "524adc28ac3fb3567739b73f05630a7bf4e0d9d0b262ddfff9750a4b0f3fc22a",
+      "tripHash": "578116fbd84111e5e80d1a283f0b671b400666d3917a8b655ccc93447f5270ee"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054650534Z-c276fefd",
+      "repeat": "world-20261226T060854175Z-88d80110",
+      "decisions": 38,
+      "predictionHash": "315c549852148257f8a5f8e33e212f291f3fc4d0c64341e30da1f5c7c5ac758e",
+      "tripHash": "83c3dfb3028acff7e97e6cceefa95fb2dd05c5d26c996570684c2f55926e3b57"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054654923Z-a41ee6da",
+      "repeat": "world-20261226T060859173Z-d01aa85e",
+      "decisions": 22,
+      "predictionHash": "718fff154c49ffaff81799fce8d53d7795cd9a00712568c6b4c953704c7fa61d",
+      "tripHash": "7ed84ce1d7ab6d79fde7c61a96452ba2de2d37d5b516c9b7ddcf1bb2eb61fee6"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054654923Z-a41ee6da",
+      "repeat": "world-20261226T060859173Z-d01aa85e",
+      "decisions": 25,
+      "predictionHash": "144256aeb7a40af7af805702c14f3831d6d98f5d7cf4459ebf9b1c354cd1d229",
+      "tripHash": "cacea97900660d610898582da65f2f7ba9156bf9104ec6fa140a25b2a3596c75"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054658923Z-35cdefb6",
+      "repeat": "world-20261226T060903644Z-9e8243ea",
+      "decisions": 14,
+      "predictionHash": "70d0fd838cd2b2bf1e011837a6ddc5d99f95d7396f978cedbf92ea62a4b3a297",
+      "tripHash": "3ef308cc22b47a6b2f128fe0b6b6b70e9fc33307cdd7fbf2e5925644dafed9d2"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054658923Z-35cdefb6",
+      "repeat": "world-20261226T060903644Z-9e8243ea",
+      "decisions": 16,
+      "predictionHash": "1fa35356ddb2a3e1ca810816da89b9483f6019292db01681af81a3b22f69b203",
+      "tripHash": "b7c81a0b5c3410a47ffd8d01c07a8c5abdb4423392380ec13f044f2c2d47ba00"
+    },
+    {
+      "role": "candidate",
+      "first": "world-20261226T054701793Z-4f91d6a1",
+      "repeat": "world-20261226T060907013Z-ea3f2a74",
+      "decisions": 18,
+      "predictionHash": "5cbe6067b15b6ccca394c1feff461d5013eba592a7eea46e6becd87eafe2ed23",
+      "tripHash": "3713279f52c12061cc1d31fb10e2a83e2447a89bdb9d0e2ac1abd7825c33ae52"
+    },
+    {
+      "role": "baseline",
+      "first": "world-20261226T054701793Z-4f91d6a1",
+      "repeat": "world-20261226T060907013Z-ea3f2a74",
+      "decisions": 21,
+      "predictionHash": "f78f43333040e25805708046b57608d5e62615e2597276a90d3ffd956437a7f2",
+      "tripHash": "b498bc6382baf3581a9bdeb09454abb8027fc005e4f8797c745f015e3a7b4f2b"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"seed":42,"biome":"Grassland","planner":"D* Lite","adaptive":true,"learning":true,"evaluation":false,"localization":"Ideal","noise":0.025,"range":14,"dropout":false,"events":true,"exitSearch":true,"difficulty":0.4,"weights":[50,30,20]}

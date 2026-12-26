@@ -1,0 +1,31 @@
+{
+  "browser": "159.0.8154.113",
+  "screens": [
+    "overview-zh",
+    "evaluation-zh",
+    "wording-zh",
+    "width-1280",
+    "width-1024",
+    "width-768",
+    "width-390",
+    "running"
+  ],
+  "errors": [],
+  "warnings": [],
+  "replay": {
+    "run": "vln-20261225T191705103Z-3d2bb042",
+    "pairs": 6,
+    "actions": 308,
+    "ticks": 9960,
+    "verifiedInputs": 308
+  },
+  "exports": 7,
+  "frameExports": [
+    46,
+    42
+  ],
+  "imported": true,
+  "malformedRejected": true,
+  "canceled": true,
+  "stepHash": "e8ec8533b25d497ffe8bd9d8dc00a2ccb9b865a9fb1ea357241be57f92411bd1"
+}

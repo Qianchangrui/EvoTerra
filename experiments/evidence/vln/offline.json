@@ -1,0 +1,89 @@
+{
+  "browser": "159.0.8154.113",
+  "node": "v24.18.0",
+  "launch": {
+    "t": 1.1,
+    "seed": 42,
+    "quality": "Medium",
+    "speed": 1,
+    "fps": 7,
+    "draws": 68,
+    "geometries": 68,
+    "textures": 2,
+    "programs": 15,
+    "chunks": 9,
+    "created": 9,
+    "crossings": 0,
+    "shapes": 150,
+    "bodies": 1,
+    "logs": 2,
+    "localCells": 630,
+    "archive": 4,
+    "recipes": 9,
+    "events": 0,
+    "memory": 0,
+    "replays": 0,
+    "trials": 0,
+    "observed": 630,
+    "goals": 0,
+    "rollovers": 0,
+    "steering": 0,
+    "collisions": 0,
+    "distance": 1.7931839635616522
+  },
+  "cases": [
+    {
+      "id": "forest",
+      "seed": 31415,
+      "start": 13200,
+      "afterStep": 13200.1
+    },
+    {
+      "id": "rocks",
+      "seed": 31415,
+      "start": 63600,
+      "afterStep": 63600.1
+    },
+    {
+      "id": "passage",
+      "seed": 54,
+      "start": 0.1,
+      "afterStep": 0.2
+    },
+    {
+      "id": "desert",
+      "seed": 31415,
+      "start": 84300,
+      "afterStep": 84300.1
+    }
+  ],
+  "vlnReports": [
+    "quick",
+    "evaluation",
+    "wording"
+  ],
+  "requests": [
+    "/",
+    "/assets/index-ENhc3vrp.js",
+    "/assets/index-hV_V4NGN.css",
+    "/mark.svg",
+    "/assets/inter-latin-wght-normal-B-_oQOMI.woff2",
+    "/assets/sim.worker-CvXBuIoq.js",
+    "/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2",
+    "/assets/PassageStudy-BEpiHf-S.js",
+    "/assets/download-BMcYkeFM.js",
+    "/assets/PassageStudy-DxQMnNJp.css",
+    "/assets/FrontierStudy-c66GMtBM.js",
+    "/assets/FrontierStudy-CXFjYYeT.css",
+    "/assets/forest.json-DnyRYfzX.gz",
+    "/assets/pinned.json-Ch4oYwU4.gz",
+    "/assets/desert.json-rPVct1wi.gz",
+    "/assets/Lab-fH795-v8.js",
+    "/assets/Lab-0pPVKDlg.css",
+    "/__vln/session",
+    "/assets/demo.json-CtGT23ds.gz",
+    "/assets/evaluation.json-DMVxudRi.gz",
+    "/assets/wording.json-0MZHAf4Q.gz"
+  ],
+  "errors": []
+}

@@ -1,0 +1,142 @@
+{
+  "browser": "159.0.8154.113",
+  "images": [
+    {
+      "file": "benchmark.png",
+      "sha256": "38c86e2d097764b8c24b82f4a269a84cd85e08f1010afbadabadd7ea9aebd479",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "cases.png",
+      "sha256": "5be500983ec63799c4e55c5f8a029644611f0956f4d013ee919e4c53e5fb7254",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "coverage.png",
+      "sha256": "c52d56c4f45e16fd4c151ed793ef1fc0bfa7c6b3b81b4ae80b8bb2cfd26147d8",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "crab.png",
+      "sha256": "13fb1d91d3b986bed2823df004c849d38e456ea81a2646587ef96c5da0931d9a",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "curriculum.png",
+      "sha256": "514b5b18744d277542afc9f46a880441db233199e3a876bbc2d943792736c7d5",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "desert.png",
+      "sha256": "a70cd8cc2bfdc08d0a4c5053225161b282b5aad0c5eb747d5e79983bca0ec1fe",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "detour.png",
+      "sha256": "20bef50dcf6b05cde28f858c0ee0fa8551ad434de75b7ce5ab626375e81bb536",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "experiments.png",
+      "sha256": "0b974cd2925b9cb36d7bdb9e8f790bea762e52fe4fde1dc89c5d16b8942dbe81",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "field.png",
+      "sha256": "91afa6f27ddcba4edb0abbbd3b6e02188e32ac39387c0ac16f1b05dd2e002790",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "forest.png",
+      "sha256": "c5e6a3a6bf43ed3c90ff39059b2445cbed6556033aa17dee5ad81c4b21a03528",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "frontiers.png",
+      "sha256": "1338e484899a184f733630c5de01924c233922e5f47f6904295cb93e0c0d65b6",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "incident.png",
+      "sha256": "b755934a77c9ed5f20cd8099e6605528bbd0abb7f3f33d966f677e02d20a5920",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "mountains.png",
+      "sha256": "9f468217eef13d322370f773245e234b12ee35a120de6c614b8397f1bf5f84c0",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "passage.png",
+      "sha256": "247994eba9f3f694d9ed6a1b350205ede7f9eab62e6a56d1841989beac775172",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "passages.png",
+      "sha256": "d588c6fc5b45174730a6d99257d7fe4c114a9247043315f56d345054a427434f",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "ruins.png",
+      "sha256": "581c8848a358601dbb44a6ef604e321389a5c3e1f4594cf82cb5a00859405b9b",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "sensors.png",
+      "sha256": "a542f3f905e3dbee7a0701bfeead4679c6b779979e79f0c11dec2c42b3e8955a",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "snow.png",
+      "sha256": "e9ad0314b06fbebc363ecad33660a283b3a9acac5e30c710abeb5273ea01669c",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "urban.png",
+      "sha256": "224fa6fecf9d6d31f909d26e8ee908756fda325ee86bb8f3992856aa1b39beb3",
+      "width": 1520,
+      "height": 960
+    },
+    {
+      "file": "warehouse.png",
+      "sha256": "84193e3404dc88962021e4bce9b9313cc0c9ae365da5ce847b3e3a9392e14bcb",
+      "width": 1520,
+      "height": 960
+    }
+  ],
+  "video": {
+    "file": "drive.webm",
+    "sha256": "d6a7449f03d541989a3bbb716a28f43a6085f64e4ba464f3db6067f797236697",
+    "duration": 78.48,
+    "width": 1440,
+    "height": 900,
+    "seeks": [
+      7.848,
+      21.1896,
+      29.0376,
+      38.4552,
+      43.164,
+      47.8728,
+      65.923199,
+      75.3408
+    ]
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "samples": 61,
+  "started": "2026-12-25T13:22:01.288Z",
+  "lastSample": "2026-12-25T13:52:31.359Z",
+  "wall": 1830.127563,
+  "simulationSeconds": 1830,
+  "warmupSamples": 12,
+  "medianWindow": 12,
+  "longestFlatSamples": {
+    "observed": {
+      "from": 930,
+      "to": 960,
+      "seconds": 30
+    },
+    "goals": {
+      "from": 210,
+      "to": 300,
+      "seconds": 90
+    }
+  },
+  "distribution": {
+    "rss": {
+      "min": 106303488,
+      "max": 214679552,
+      "last": 214372352,
+      "earlyMedian": 152711168,
+      "lateMedian": 209850368
+    },
+    "heapUsed": {
+      "min": 17342504,
+      "max": 74321472,
+      "last": 52990568,
+      "earlyMedian": 29326200,
+      "lateMedian": 42692844
+    },
+    "external": {
+      "min": 10259481,
+      "max": 11530097,
+      "last": 11476240,
+      "earlyMedian": 11106089,
+      "lateMedian": 11416397
+    },
+    "localCells": {
+      "min": 1581,
+      "max": 10321,
+      "last": 5693,
+      "earlyMedian": 7675,
+      "lateMedian": 4101
+    },
+    "chunks": {
+      "min": 9,
+      "max": 9,
+      "last": 9,
+      "earlyMedian": 9,
+      "lateMedian": 9
+    },
+    "shapes": {
+      "min": 95,
+      "max": 260,
+      "last": 114,
+      "earlyMedian": 149.5,
+      "lateMedian": 113
+    },
+    "bodies": {
+      "min": 1,
+      "max": 9,
+      "last": 7,
+      "earlyMedian": 3,
+      "lateMedian": 5
+    },
+    "archive": {
+      "min": 6,
+      "max": 50,
+      "last": 50,
+      "earlyMedian": 24,
+      "lateMedian": 44
+    },
+    "recipes": {
+      "min": 12,
+      "max": 74,
+      "last": 74,
+      "earlyMedian": 44.5,
+      "lateMedian": 67
+    },
+    "logs": {
+      "min": 20,
+      "max": 160,
+      "last": 160,
+      "earlyMedian": 160,
+      "lateMedian": 160
+    },
+    "crossings": {
+      "min": 1,
+      "max": 119,
+      "last": 119,
+      "earlyMedian": 32,
+      "lateMedian": 108
+    },
+    "memory": {
+      "min": 2,
+      "max": 87,
+      "last": 87,
+      "earlyMedian": 22.5,
+      "lateMedian": 80
+    },
+    "replays": {
+      "min": 2,
+      "max": 24,
+      "last": 24,
+      "earlyMedian": 22.5,
+      "lateMedian": 24
+    },
+    "trials": {
+      "min": 2,
+      "max": 152,
+      "last": 152,
+      "earlyMedian": 46,
+      "lateMedian": 138.5
+    },
+    "goals": {
+      "min": 2,
+      "max": 127,
+      "last": 127,
+      "earlyMedian": 40,
+      "lateMedian": 120
+    },
+    "observed": {
+      "min": 1581,
+      "max": 26231,
+      "last": 26231,
+      "earlyMedian": 10284,
+      "lateMedian": 23502
+    }
+  },
+  "ended": "2026-12-25T13:52:31.402Z",
+  "wallSeconds": 1830.1704838,
+  "config": {
+    "seed": 42,
+    "biome": "Grassland",
+    "planner": "D* Lite",
+    "adaptive": true,
+    "learning": true,
+    "evaluation": false,
+    "localization": "Ideal",
+    "noise": 0.025,
+    "range": 14,
+    "dropout": false,
+    "events": true,
+    "exitSearch": true,
+    "difficulty": 0.4,
+    "weights": [
+      50,
+      30,
+      20
+    ]
+  },
+  "initial": 0,
+  "exactJournalCounts": true,
+  "widthEvidence": {
+    "recent": [],
+    "cachedTargets": 0,
+    "cachedRetests": 0
+  },
+  "metrics": {
+    "simulationSeconds": 1830,
+    "area": 26231,
+    "unique": 2680,
+    "distance": 2633.524447329503,
+    "energy": 231.65215238719412,
+    "goals": 127,
+    "aborted": 74,
+    "efficiency": 9.96041636393361,
+    "areaPerMinute": 860.0327868852459,
+    "success": 0.6318407960199005,
+    "recent": 0.5333333333333333,
+    "collisions": 38,
+    "collisionRate": 1.4429332538960666,
+    "pathEfficiency": 0.9848013296722309,
+    "replans": 168,
+    "replanFrequency": 5.508196721311475,
+    "recoveries": 87,
+    "recoverySuccess": 0.9885057471264368,
+    "recoveryEvaluated": 86,
+    "sustainedRecovery": 0.8488372093023255,
+    "failures": 87,
+    "mtbf": 20.874418604651165,
+    "rollovers": 0,
+    "latency": 8.515222702696576,
+    "plans": {
+      "A*": {
+        "calls": 0,
+        "expanded": 0,
+        "ms": 0,
+        "repairs": 0,
+        "valid": 0
+      },
+      "D* Lite": {
+        "calls": 370,
+        "expanded": 45706,
+        "ms": 3150.632399997733,
+        "repairs": 168,
+        "valid": 325
+      }
+    }
+  },
+  "exposures": {
+    "Narrow": {
+      "attempts": 0,
+      "failures": 0,
+      "difficulty": 0.4,
+      "posterior": 0.2
+    },
+    "Slippery": {
+      "attempts": 90,
+      "failures": 13,
+      "difficulty": 0.86,
+      "posterior": 0.14736842105263157
+    },
+    "Moving": {
+      "attempts": 21,
+      "failures": 5,
+      "difficulty": 0.49,
+      "posterior": 0.23076923076923078
+    },
+    "Change": {
+      "attempts": 31,
+      "failures": 16,
+      "difficulty": 0.36500000000000005,
+      "posterior": 0.4722222222222222
+    },
+    "Rough": {
+      "attempts": 20,
+      "failures": 1,
+      "difficulty": 0.6250000000000001,
+      "posterior": 0.08
+    }
+  },
+  "failureEvidence": {
+    "unknown": 52,
+    "narrow": 0,
+    "implausible": 0,
+    "censored": 56,
+    "actions": {
+      "Reverse, pivot and change frontier": 45,
+      "Clear flank, pivot and rescan": 39,
+      "pivot and change frontier": 2,
+      "Traverse sensed exit and rescan": 1
+    }
+  },
+  "journals": {
+    "failures": 87,
+    "completed": 87,
+    "settled": 86,
+    "resumed": 73,
+    "policy": 152,
+    "evolution": 162
+  }
+}

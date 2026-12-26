@@ -1,0 +1,42 @@
+{
+  "demo": {
+    "run": "vln-20261225T185311553Z-15076a01",
+    "runSha256": "f5f19e9e38bf73b70e35f29e3067e2c4cd9cb0d3cdf0da5ee7ae495c6ab14b72",
+    "extra": {}
+  },
+  "development": {
+    "run": "vln-20261225T185310991Z-9b635942",
+    "runSha256": "fe77e8983816929a910103a56edc5c2eec841aa3e2d534dc95e9b4e329e9a89e",
+    "extra": {}
+  },
+  "evaluation": {
+    "run": "vln-20261225T185652061Z-6a896a4a",
+    "runSha256": "d1d47dfc46bcf136519327cdc1b397b493ef11c8b9b46bac5a3e021653650938",
+    "extra": {
+      "summary.csv": "7b40bf93215dc10a80a7d8123059c325c434ff9da18d689a193670f90b2b68f1",
+      "episodes.csv": "384ff87986e20749e52d8e9927b377bd58346141a6586e6c42651a5f032e0b2b",
+      "paired.csv": "34e90b265180401bbaae4f6f1af5aeed518c84d57e988de491164a67df01c4b7",
+      "report.html": "fee87ae00c9fce5bfee1bc3fe8827f50fcb76dfa606178b147f3d5e3e3058626"
+    }
+  },
+  "evaluation-repeat": {
+    "run": "vln-20261225T185750237Z-28022531",
+    "runSha256": "2876f62fe7a9b5bd0312cd8cc48abc91335c528e7abdb2fafeabf3d8ce7930cf",
+    "extra": {}
+  },
+  "wording": {
+    "run": "vln-20261225T185913608Z-03c8dc53",
+    "runSha256": "8dce2099577c6108166a0b6b71a0ee2405f7c5afb3b42f50ccef7fb9f8098587",
+    "extra": {
+      "summary.csv": "6b0d9115f76c5e48940c5d8ce616b142bbb2249e30358ee9217f21d3a6ae0d0b",
+      "episodes.csv": "76be054decb97cb9598da8429a5d28f0efd5ef6f6919da57fc0721bd27eea4ee",
+      "paired.csv": "b8ff170728cbce8da5d392b15d63c181ae8f1d58270ce234a1f647009ee36eb1",
+      "report.html": "9b46a93b40ef590a485761f3169b46c7a0cde80af48afa5d13902a8d7a87c54d"
+    }
+  },
+  "wording-repeat": {
+    "run": "vln-20261225T185946293Z-ca17c840",
+    "runSha256": "fdec2f1fa015466d62cd0ab420a897dfba9b117ecab01fcff0f5fd723493b0d4",
+    "extra": {}
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "source": {
+    "seed": 31415,
+    "biome": "Grassland",
+    "t": 63600,
+    "weather": "Dust"
+  },
+  "body": {
+    "pose": {
+      "x": -695.8483276367188,
+      "y": 2.12416934967041,
+      "z": -212.3956756591797,
+      "q": {
+        "x": 0.13494352996349335,
+        "y": 0.3377512991428375,
+        "z": 0.10834929347038269,
+        "w": 0.9251890182495117
+      },
+      "yaw": 0.7270184681054073,
+      "pitch": -0.1774359007085319,
+      "roll": 0.3008098794813713
+    },
+    "velocity": {
+      "x": 0.007351666688919067,
+      "y": -0.06528552621603012,
+      "z": -0.01055643055588007
+    },
+    "angular": {
+      "x": 0.00208790204487741,
+      "y": 0.01385614275932312,
+      "z": 0.011600909754633904
+    },
+    "wheels": [
+      {
+        "extension": 0.23889996051788331,
+        "contact": true,
+        "spin": 200921.283791819,
+        "speed": 1.0508
+      },
+      {
+        "extension": 0.2729249143600464,
+        "contact": true,
+        "spin": 183086.48922142189,
+        "speed": -1.0508
+      },
+      {
+        "extension": 0.24040885210037233,
+        "contact": true,
+        "spin": 200921.283791819,
+        "speed": 1.0508
+      },
+      {
+        "extension": 0.2746380710601807,
+        "contact": true,
+        "spin": 183086.48922142189,
+        "speed": -1.0508
+      },
+      {
+        "extension": 0.2616229796409607,
+        "contact": true,
+        "spin": 200921.283791819,
+        "speed": 1.0508
+      },
+      {
+        "extension": 0.30648566722869874,
+        "contact": true,
+        "spin": 183086.48922142189,
+        "speed": -1.0508
+      }
+    ]
+  },
+  "center": "-22,-7",
+  "specs": [
+    [
+      "-23,-8",
+      {
+        "challenge": "Moving",
+        "source": "Diverse",
+        "variant": 2673120822,
+        "difficulty": 0.3517962858965621
+      }
+    ],
+    [
+      "-22,-8",
+      {
+        "challenge": "Change",
+        "source": "Diverse",
+        "variant": 3337092963,
+        "difficulty": 0.4925317468494177
+      }
+    ],
+    [
+      "-21,-8",
+      {
+        "challenge": "Rough",
+        "source": "Retest",
+        "variant": 2091812312,
+        "difficulty": 0.12
+      }
+    ],
+    [
+      "-22,-7",
+      {
+        "challenge": "Narrow",
+        "source": "Diverse",
+        "variant": 1235395345,
+        "difficulty": 0.3762759738136082
+      }
+    ],
+    [
+      "-21,-7",
+      {
+        "challenge": "Change",
+        "source": "Diverse",
+        "variant": 2169621403,
+        "difficulty": 0.44651302839163687
+      }
+    ],
+    [
+      "-23,-7",
+      {
+        "challenge": "Narrow",
+        "source": "Targeted",
+        "variant": 3998140291,
+        "difficulty": 0.12
+      }
+    ],
+    [
+      "-22,-6",
+      {
+        "challenge": "Narrow",
+        "source": "Targeted",
+        "variant": 1337925332,
+        "difficulty": 0.12
+      }
+    ],
+    [
+      "-21,-6",
+      {
+        "challenge": "Change",
+        "source": "Targeted",
+        "variant": 1154243659,
+        "difficulty": 0.12
+      }
+    ],
+    [
+      "-23,-6",
+      {
+        "challenge": "Narrow",
+        "source": "Retest",
+        "variant": 975825325,
+        "difficulty": 0.31229184138122945
+      }
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+"id","scene_seed","layout","instruction","baseline","candidate","result","instruction_delta","sr_delta","spl_delta","final_error_delta_m","ndtw_delta","contacts_delta","path_delta_m","mean_response_delta_ms"
+"D92009-1",92009,"open","Facing the far wall, park at the door immediately to the left of the purple door.","stopped outside","stopped outside","tie",0,0,0,0,0,0,0,-0.11234761904763069
+"D92009-2",92009,"open","Go to the yellow door and stop in front of it.","complete","complete","tie",0,0,0,0,0,0,0,-0.12538400000001282
+"D92033-1",92033,"shelves","Park in front of the green loading door.","complete","complete","tie",0,0,0,0,0,0,0,0.07797241379310815
+"D92033-2",92033,"shelves","Facing the far wall, park at the door immediately to the right of the yellow door.","stopped outside","stopped outside","tie",0,0,0,0,0,0,0,-0.22876538461538942
+"D92051-1",92051,"gates","Facing forward at the start, use the left gate first. Stop at the blue door.","wrong gate","wrong gate","tie",0,0,0,0,0,0,0,-0.00928888888884849
+"D92051-2",92051,"gates","Drive through the purple gate, then stop at the blue door.","wrong gate","complete","win",1,0,-0.15884721484556763,0.0756681968032289,0.45106336782589224,0,4.563862541933322,0.41241077441084073
+"D92077-1",92077,"open","Park in front of the blue loading door.","complete","complete","tie",0,0,0,0,0,0,0,-0.1516851851852996
+"D92077-2",92077,"open","Facing the far wall, park at the door immediately to the right of the green door.","stopped outside","stopped outside","tie",0,0,0,0,0,0,0,-0.6562299999998684
+"D92083-1",92083,"shelves","Facing the far wall, park at the door immediately to the left of the yellow door.","stopped outside","stopped outside","tie",0,0,0,0,0,0,0,0.5271176470586507
+"D92083-2",92083,"shelves","Go to the blue door and stop in front of it.","complete","complete","tie",0,0,0,0,0,0,0,0.29310000000017133
+"D92107-1",92107,"gates","Use the orange gate first. Park in front of the green loading door.","complete","complete","tie",0,0,-0.07835471090618173,-0.11913943339050037,0.09511753843976328,0,2.096122182318595,0.7345048984468274
+"D92107-2",92107,"gates","Facing forward at the start, use the right gate first. Stop at the green door.","complete","complete","tie",0,0,0,0,0,0,0,0.273448148148014

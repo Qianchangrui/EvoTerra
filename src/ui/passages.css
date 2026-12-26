@@ -1,0 +1,262 @@
+.passages {
+  --tight: #bcf56f;
+  --wide: #6ec1c7;
+  --absent: #344149;
+  font-size: 12px;
+}
+.passageHead,
+.passageFoot,
+.passagePair,
+.branchSwitch,
+.passageKey {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.passageHead > div > span:first-child {
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  color: var(--green);
+  font-weight: 600;
+}
+.dialog .passageHead h3 {
+  font:
+    560 17px/1.3 Space,
+    Inter,
+    sans-serif;
+  margin: 3px 0 0;
+}
+.branchSwitch {
+  border: 1px solid var(--bd);
+  border-radius: 9px;
+  gap: 3px;
+  padding: 3px;
+}
+.branchSwitch button,
+.passageFoot button {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.branchSwitch button[aria-pressed="true"],
+.passageFoot button:hover {
+  color: var(--lime);
+  background: #bcf56f14;
+}
+.branchSwitch button:hover,
+.passageBars button:hover {
+  background: #ffffff0d;
+}
+.passageTrials {
+  display: grid;
+  grid-template-columns: 158px minmax(204px, 0.88fr) minmax(282px, 1.45fr);
+  gap: 20px;
+  align-items: center;
+  padding-block: 13px 15px;
+}
+.enclosure {
+  width: 100%;
+  max-height: 150px;
+  background: #10181c;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+}
+.passages small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 420;
+}
+.passageTrialDetail {
+  display: grid;
+  gap: 7px;
+}
+.passageTrialDetail b {
+  font:
+    560 16px Space,
+    Inter,
+    sans-serif;
+}
+.passageTrialDetail div {
+  color: var(--muted);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+.passageTrialDetail strong,
+.passagePair strong {
+  color: var(--txt);
+}
+.passageTrialDetail a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--lime);
+  text-underline-offset: 3px;
+  margin-top: 3px;
+  width: fit-content;
+}
+.passageBars {
+  border-left: 1px solid var(--bd);
+  padding-left: 20px;
+}
+.passageBars > div {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  align-items: stretch;
+  height: 114px;
+  margin-top: 5px;
+}
+.passageBars button {
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 5px 2px;
+}
+.passageBars button i {
+  width: min(30px, 72%);
+  background: #5d8889;
+  border-radius: 4px 4px 1px 1px;
+}
+.passageBars button[aria-pressed="true"] {
+  background: #bcf56f0e;
+  color: var(--tight);
+}
+.passageBars button[aria-pressed="true"] i {
+  background: var(--tight);
+}
+.passageHead.line {
+  border-top: 1px solid var(--bd);
+  padding-top: 12px;
+}
+.dialog .passageHead.line h3 {
+  font-size: 15px;
+}
+.passageHead .passageKey span,
+.passageHead .passageKey span:first-child {
+  color: var(--muted);
+  letter-spacing: 0;
+  font-size: 11px;
+  font-weight: 420;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.passageKey span:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: var(--absent);
+  border-radius: 2px;
+}
+.passageKey span:nth-child(2):before,
+.chunkStrip .wide {
+  background: var(--wide);
+}
+.passageKey span:nth-child(3):before,
+.chunkStrip .tight {
+  background: var(--tight);
+}
+.passageRow {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 74px;
+  align-items: center;
+  gap: 14px;
+  padding-block: 6px;
+}
+.passageRow > div:last-child {
+  text-align: right;
+}
+.passageRow small,
+.passageRow b {
+  display: block;
+}
+.passageRow b {
+  font-size: 17px;
+  color: var(--tight);
+  line-height: 1.2;
+}
+.chunkStrip {
+  display: grid;
+  grid-template-rows: repeat(3, 11px);
+  grid-template-columns: repeat(104, 1fr);
+  grid-auto-flow: column;
+  gap: 1px;
+}
+.chunkStrip span {
+  background: var(--absent);
+  cursor: crosshair;
+}
+.chunkStrip .picked {
+  outline: 2px solid white;
+  position: relative;
+  z-index: 1;
+}
+.passages input[type="range"] {
+  width: calc(100% - 234px);
+  margin: 4px 0 9px 146px;
+  accent-color: var(--green);
+  cursor: ew-resize;
+}
+.passagePair {
+  padding: 10px 14px;
+  background: #0e151980;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  color: var(--muted);
+}
+.passagePair span:first-child {
+  color: var(--green);
+}
+.passagePair strong {
+  margin-left: 6px;
+}
+.passageFoot {
+  margin-top: 8px;
+}
+.passageFoot button {
+  border: 1px solid var(--bd);
+}
+@media (max-width: 800px) {
+  .passageTrials {
+    grid-template-columns: 125px 1fr;
+    gap: 10px;
+  }
+  .passageBars {
+    grid-column: 1/-1;
+    border: 0;
+    padding: 0;
+  }
+  .passageRow {
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+  }
+  .chunkStrip {
+    grid-row: 2;
+    grid-column: 1/-1;
+    gap: 1px;
+  }
+  .passages input[type="range"] {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 460px) {
+  .passageTrials {
+    grid-template-columns: 82px 1fr;
+  }
+  .passageTrialDetail b {
+    font-size: 13px;
+  }
+  .passageTrialDetail a,
+  .passageTrialDetail div {
+    font-size: 11px;
+  }
+  .passagePair {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "samples": 61,
+  "started": "2026-12-25T13:22:25.865Z",
+  "lastSample": "2026-12-25T13:52:30.824Z",
+  "wall": 1805.0146201,
+  "simulationSeconds": 9023,
+  "warmupSamples": 12,
+  "medianWindow": 12,
+  "longestFlatSamples": {
+    "observed": {
+      "from": 146.9,
+      "to": 146.9,
+      "seconds": 0
+    },
+    "goals": {
+      "from": 1946.3,
+      "to": 2097.8,
+      "seconds": 151.50000000000023
+    }
+  },
+  "distribution": {
+    "mainHeap": {
+      "min": 11897140,
+      "max": 38085928,
+      "last": 13155836,
+      "earlyMedian": 23358436,
+      "lateMedian": 20891984
+    },
+    "domNodes": {
+      "min": 528,
+      "max": 548,
+      "last": 528,
+      "earlyMedian": 535,
+      "lateMedian": 532
+    },
+    "eventListeners": {
+      "min": 280,
+      "max": 4650,
+      "last": 303,
+      "earlyMedian": 1441.5,
+      "lateMedian": 1361
+    },
+    "fps": {
+      "min": 5,
+      "max": 5,
+      "last": 5,
+      "earlyMedian": 5,
+      "lateMedian": 5
+    },
+    "geometries": {
+      "min": 73,
+      "max": 76,
+      "last": 76,
+      "earlyMedian": 76,
+      "lateMedian": 76
+    },
+    "textures": {
+      "min": 1,
+      "max": 1,
+      "last": 1,
+      "earlyMedian": 1,
+      "lateMedian": 1
+    },
+    "programs": {
+      "min": 20,
+      "max": 20,
+      "last": 20,
+      "earlyMedian": 20,
+      "lateMedian": 20
+    },
+    "draws": {
+      "min": 66,
+      "max": 74,
+      "last": 68,
+      "earlyMedian": 69.5,
+      "lateMedian": 69.5
+    },
+    "localCells": {
+      "min": 1368,
+      "max": 10489,
+      "last": 3474,
+      "earlyMedian": 6854.5,
+      "lateMedian": 5372.5
+    },
+    "chunks": {
+      "min": 9,
+      "max": 9,
+      "last": 9,
+      "earlyMedian": 9,
+      "lateMedian": 9
+    },
+    "shapes": {
+      "min": 90,
+      "max": 297,
+      "last": 115,
+      "earlyMedian": 125.5,
+      "lateMedian": 161.5
+    },
+    "bodies": {
+      "min": 1,
+      "max": 10,
+      "last": 7,
+      "earlyMedian": 5,
+      "lateMedian": 3
+    },
+    "archive": {
+      "min": 12,
+      "max": 152,
+      "last": 152,
+      "earlyMedian": 60,
+      "lateMedian": 130.5
+    },
+    "recipes": {
+      "min": 25,
+      "max": 222,
+      "last": 222,
+      "earlyMedian": 87.5,
+      "lateMedian": 187.5
+    },
+    "logs": {
+      "min": 109,
+      "max": 160,
+      "last": 160,
+      "earlyMedian": 160,
+      "lateMedian": 160
+    },
+    "crossings": {
+      "min": 9,
+      "max": 606,
+      "last": 606,
+      "earlyMedian": 193,
+      "lateMedian": 564.5
+    },
+    "memory": {
+      "min": 6,
+      "max": 240,
+      "last": 240,
+      "earlyMedian": 148,
+      "lateMedian": 240
+    },
+    "replays": {
+      "min": 6,
+      "max": 24,
+      "last": 24,
+      "earlyMedian": 24,
+      "lateMedian": 24
+    },
+    "trials": {
+      "min": 12,
+      "max": 751,
+      "last": 751,
+      "earlyMedian": 230.5,
+      "lateMedian": 693
+    },
+    "goals": {
+      "min": 11,
+      "max": 473,
+      "last": 473,
+      "earlyMedian": 164.5,
+      "lateMedian": 424
+    },
+    "observed": {
+      "min": 4635,
+      "max": 91895,
+      "last": 91895,
+      "earlyMedian": 33647,
+      "lateMedian": 81025
+    }
+  },
+  "ended": "2026-12-25T13:52:31.058Z",
+  "wallSeconds": 1805.2488552,
+  "browser": "159.0.8154.113",
+  "speed": 5,
+  "quality": "Research",
+  "errors": [],
+  "warnings": [
+    "using deprecated parameters for the initialization function; pass a single object instead"
+  ]
+}

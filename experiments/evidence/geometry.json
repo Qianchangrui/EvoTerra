@@ -1,0 +1,54 @@
+[
+  {
+    "before": {
+      "seed": 31415,
+      "t": 86400,
+      "retained": 1258,
+      "created": 1258,
+      "allRetained": true,
+      "obstacles": 18864,
+      "minimum": 0.6474358974358975,
+      "belowTarget": 0,
+      "disconnected": 0,
+      "sha256": "cfe16a1f3d902d317a493396f1004e920c0d1caeb9a6696d8b6096663a4bc175"
+    },
+    "after": {
+      "seed": 31415,
+      "t": 86400,
+      "retained": 1258,
+      "created": 1258,
+      "allRetained": true,
+      "obstacles": 18864,
+      "minimum": 0.6474358974358975,
+      "belowTarget": 0,
+      "disconnected": 0,
+      "sha256": "cfe16a1f3d902d317a493396f1004e920c0d1caeb9a6696d8b6096663a4bc175"
+    }
+  },
+  {
+    "before": {
+      "seed": 77,
+      "t": 21600,
+      "retained": 470,
+      "created": 470,
+      "allRetained": true,
+      "obstacles": 7689,
+      "minimum": 0.6666666666666666,
+      "belowTarget": 0,
+      "disconnected": 0,
+      "sha256": "1856cd5bd8e6239a83e6a215bf4c64e4472c4a65e5074aa34953107f80f6b5cb"
+    },
+    "after": {
+      "seed": 77,
+      "t": 21600,
+      "retained": 470,
+      "created": 470,
+      "allRetained": true,
+      "obstacles": 7689,
+      "minimum": 0.6666666666666666,
+      "belowTarget": 0,
+      "disconnected": 0,
+      "sha256": "1856cd5bd8e6239a83e6a215bf4c64e4472c4a65e5074aa34953107f80f6b5cb"
+    }
+  }
+]

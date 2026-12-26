@@ -1,0 +1,14 @@
+{"Step":"install","Arguments":["ci"],"UTC":"2026-12-25T13:37:39.3691177Z","ExitCode":0,"WallSeconds":24.26}
+{"Step":"dependencies","Arguments":["ls","--depth=0"],"UTC":"2026-12-25T13:38:03.7027989Z","ExitCode":0,"WallSeconds":1.3}
+{"Step":"launcher","Arguments":["--check"],"UTC":"2026-12-25T13:38:05.0126613Z","ExitCode":0,"WallSeconds":5.65}
+{"Step":"build","Arguments":["run","build"],"UTC":"2026-12-25T13:38:10.6643833Z","ExitCode":0,"WallSeconds":7.58}
+{"Step":"tests","Arguments":["test"],"UTC":"2026-12-25T13:38:18.2519030Z","ExitCode":0,"WallSeconds":8.78}
+{"Step":"media","Arguments":["run","verify:media"],"UTC":"2026-12-25T13:38:27.0341039Z","ExitCode":0,"WallSeconds":8.18}
+{"Step":"probes","Arguments":["run","probes"],"UTC":"2026-12-25T13:38:35.2171436Z","ExitCode":0,"WallSeconds":5.8}
+{"Step":"browser","Arguments":["run","test:browser"],"UTC":"2026-12-25T13:38:41.0223184Z","ExitCode":0,"WallSeconds":72.62}
+{"Step":"hour","Arguments":["run","simulate","--","--seed","42","--duration","3600","--out",".local/hour","--quiet"],"UTC":"2026-12-25T13:39:53.6496477Z","ExitCode":0,"WallSeconds":63.17}
+{"Step":"audit-hour","Arguments":["run","verify:run","--",".local/hour",".local/hour-check.json"],"UTC":"2026-12-25T13:40:56.8279821Z","ExitCode":0,"WallSeconds":1.18}
+{"Step":"continue","Arguments":["run","simulate","--","--resume",".local/hour/checkpoint.json","--duration","60","--out",".local/next","--quiet"],"UTC":"2026-12-25T13:40:58.0081763Z","ExitCode":0,"WallSeconds":2.51}
+{"Step":"audit-next","Arguments":["run","verify:run","--",".local/next",".local/next-check.json"],"UTC":"2026-12-25T13:41:00.5255104Z","ExitCode":0,"WallSeconds":0.96}
+{"Step":"passage","Arguments":["run","simulate","--","--resume","experiments/evidence/passage.json.gz","--duration","22.3","--out",".local/passage","--quiet"],"UTC":"2026-12-25T13:41:01.4861560Z","ExitCode":0,"WallSeconds":1.53}
+{"Step":"audit-passage","Arguments":["run","verify:run","--",".local/passage"],"UTC":"2026-12-25T13:41:03.0223654Z","ExitCode":0,"WallSeconds":0.92}

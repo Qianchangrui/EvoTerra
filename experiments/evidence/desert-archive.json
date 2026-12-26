@@ -1,0 +1,282 @@
+{
+  "samples": 15,
+  "started": "2026-12-25T14:13:21.893Z",
+  "lastSample": "2026-12-25T14:13:37.429Z",
+  "wall": 15.535486299999999,
+  "simulationSeconds": 85200,
+  "warmupSamples": 3,
+  "medianWindow": 3,
+  "longestFlatSamples": {
+    "observed": {
+      "from": 84360,
+      "to": 84660,
+      "seconds": 300
+    },
+    "goals": {
+      "from": 84360,
+      "to": 84780,
+      "seconds": 420
+    }
+  },
+  "distribution": {
+    "rss": {
+      "min": 192929792,
+      "max": 331399168,
+      "last": 331399168,
+      "earlyMedian": 274288640,
+      "lateMedian": 330268672
+    },
+    "heapUsed": {
+      "min": 31693320,
+      "max": 146748096,
+      "last": 82031040,
+      "earlyMedian": 72907032,
+      "lateMedian": 67157248
+    },
+    "external": {
+      "min": 10647886,
+      "max": 11634469,
+      "last": 11443610,
+      "earlyMedian": 10765669,
+      "lateMedian": 11443610
+    },
+    "localCells": {
+      "min": 2150,
+      "max": 10498,
+      "last": 2150,
+      "earlyMedian": 10465,
+      "lateMedian": 7357
+    },
+    "chunks": {
+      "min": 9,
+      "max": 9,
+      "last": 9,
+      "earlyMedian": 9,
+      "lateMedian": 9
+    },
+    "shapes": {
+      "min": 94,
+      "max": 136,
+      "last": 136,
+      "earlyMedian": 102,
+      "lateMedian": 136
+    },
+    "bodies": {
+      "min": 2,
+      "max": 11,
+      "last": 5,
+      "earlyMedian": 3,
+      "lateMedian": 6
+    },
+    "archive": {
+      "min": 966,
+      "max": 970,
+      "last": 970,
+      "earlyMedian": 966,
+      "lateMedian": 967
+    },
+    "recipes": {
+      "min": 1258,
+      "max": 1261,
+      "last": 1261,
+      "earlyMedian": 1258,
+      "lateMedian": 1258
+    },
+    "logs": {
+      "min": 160,
+      "max": 160,
+      "last": 160,
+      "earlyMedian": 160,
+      "lateMedian": 160
+    },
+    "crossings": {
+      "min": 5084,
+      "max": 5127,
+      "last": 5127,
+      "earlyMedian": 5093,
+      "lateMedian": 5123
+    },
+    "memory": {
+      "min": 240,
+      "max": 240,
+      "last": 240,
+      "earlyMedian": 240,
+      "lateMedian": 240
+    },
+    "replays": {
+      "min": 24,
+      "max": 24,
+      "last": 24,
+      "earlyMedian": 24,
+      "lateMedian": 24
+    },
+    "trials": {
+      "min": 7030,
+      "max": 7100,
+      "last": 7100,
+      "earlyMedian": 7050,
+      "lateMedian": 7095
+    },
+    "goals": {
+      "min": 4079,
+      "max": 4106,
+      "last": 4106,
+      "earlyMedian": 4079,
+      "lateMedian": 4100
+    },
+    "observed": {
+      "min": 639690,
+      "max": 646087,
+      "last": 646087,
+      "earlyMedian": 639690,
+      "lateMedian": 644244
+    }
+  },
+  "ended": "2026-12-25T14:13:37.509Z",
+  "wallSeconds": 15.6158807,
+  "config": {
+    "seed": 31415,
+    "biome": "Grassland",
+    "planner": "D* Lite",
+    "adaptive": true,
+    "learning": true,
+    "evaluation": false,
+    "localization": "Ideal",
+    "noise": 0.025,
+    "range": 14,
+    "dropout": false,
+    "events": true,
+    "exitSearch": true,
+    "archiveGain": true,
+    "difficulty": 0.4,
+    "weights": [
+      50,
+      30,
+      20
+    ]
+  },
+  "initial": 84300,
+  "resumeCounters": {
+    "failures": 4847,
+    "recoveries": 4847,
+    "evaluated": 4846,
+    "resumed": 2603,
+    "trials": 7025,
+    "exposures": 6312,
+    "reopened": 1,
+    "alreadyCompleted": 1
+  },
+  "exactJournalCounts": true,
+  "widthEvidence": {
+    "recent": [
+      3.151542425584335,
+      3.6964705852725297,
+      3.5383468890599366,
+      2.9195883590512093,
+      1.9093943826844115,
+      3.73890638516034,
+      3.3559132945259957,
+      3.2362926184429623,
+      3.4380283429539595,
+      3.7996519075268447,
+      3.035370508462001,
+      3.294068626724497
+    ],
+    "cachedTargets": 36,
+    "cachedRetests": 7
+  },
+  "metrics": {
+    "simulationSeconds": 85200,
+    "area": 646087,
+    "unique": 99994,
+    "distance": 112348.11481370061,
+    "energy": 12313.52564334402,
+    "goals": 4106,
+    "aborted": 4125,
+    "efficiency": 5.750759601719735,
+    "areaPerMinute": 454.99084507042255,
+    "success": 0.498845826752521,
+    "recent": 0.7333333333333333,
+    "collisions": 2165,
+    "collisionRate": 1.9270461312057396,
+    "pathEfficiency": 0.9879870848105062,
+    "replans": 7832,
+    "replanFrequency": 5.515492957746479,
+    "recoveries": 4897,
+    "recoverySuccess": 0.909332244231162,
+    "recoveryEvaluated": 4897,
+    "sustainedRecovery": 0.5356340616704105,
+    "failures": 4897,
+    "mtbf": 17.384946895424836,
+    "rollovers": 0,
+    "latency": 5.555787823705263,
+    "plans": {
+      "A*": {
+        "calls": 0,
+        "expanded": 0,
+        "ms": 0,
+        "repairs": 0,
+        "valid": 0
+      },
+      "D* Lite": {
+        "calls": 16064,
+        "expanded": 3799217,
+        "ms": 89248.17560000134,
+        "repairs": 7832,
+        "valid": 13662
+      }
+    }
+  },
+  "exposures": {
+    "Narrow": {
+      "attempts": 58,
+      "failures": 14,
+      "difficulty": 0.8500000000000003,
+      "posterior": 0.23809523809523808
+    },
+    "Slippery": {
+      "attempts": 2012,
+      "failures": 448,
+      "difficulty": 0.86,
+      "posterior": 0.2226078334159643
+    },
+    "Moving": {
+      "attempts": 689,
+      "failures": 188,
+      "difficulty": 0.5800000000000001,
+      "posterior": 0.2723342939481268
+    },
+    "Change": {
+      "attempts": 1406,
+      "failures": 802,
+      "difficulty": 0.12,
+      "posterior": 0.5690999291282778
+    },
+    "Rough": {
+      "attempts": 2202,
+      "failures": 1086,
+      "difficulty": 0.12,
+      "posterior": 0.49252378794743995
+    }
+  },
+  "failureEvidence": {
+    "unknown": 15,
+    "narrow": 0,
+    "implausible": 0,
+    "censored": 36,
+    "actions": {
+      "Reverse, pivot and change frontier": 12,
+      "Clear flank, pivot and rescan": 21,
+      "Traverse sensed exit and rescan": 16,
+      "pivot and change frontier": 2
+    }
+  },
+  "journals": {
+    "failures": 51,
+    "completed": 51,
+    "settled": 51,
+    "resumed": 20,
+    "policy": 75,
+    "evolution": 55
+  }
+}
