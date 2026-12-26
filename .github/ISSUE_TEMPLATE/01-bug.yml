@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        中英文均可。这里公开可见，分享截图或日志前请遮盖密钥、私人路径和个人信息。
+        中英文均可。这里公开可见，分享截图或日志前请遮盖密钥、私人路径和个人信息。涉及安全问题请先阅读[安全政策](https://github.com/Qianchangrui/EvoTerra/blob/main/SECURITY.md)。
 
-        English and Chinese are welcome. This report is public. Redact secrets, local paths and personal details.
+        English and Chinese are welcome. Redact secrets, local paths and personal details. For security concerns, follow the [security policy](https://github.com/Qianchangrui/EvoTerra/blob/main/SECURITY.md) before posting.
   - type: dropdown
     id: area
     attributes:

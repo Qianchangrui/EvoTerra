@@ -11,7 +11,7 @@ We welcome feedback in English and Chinese. Please follow our [code of conduct](
 | [建议仿真场景 · New scenario](https://github.com/Qianchangrui/EvoTerra/issues/new?template=03-scene.yml) | Starting location, obstacles, changes and a success condition |
 | [提出新功能 · Feature request](https://github.com/Qianchangrui/EvoTerra/issues/new?template=04-feature.yml) | What you want to do and how you would recognize a good result |
 
-Issues and pull requests are public. Remove credentials, private paths, weights and identifying data from examples, logs and screenshots. To report abusive content, use the [reporting instructions](CODE_OF_CONDUCT.md#reporting-and-moderation).
+Issues and pull requests are public. Remove credentials, private paths, weights and identifying data from examples, logs and screenshots. For security concerns, follow the [security policy](SECURITY.md). For abusive content, use the [moderation reporting instructions](CODE_OF_CONDUCT.md#reporting-and-moderation).
 
 ## Pull requests
 

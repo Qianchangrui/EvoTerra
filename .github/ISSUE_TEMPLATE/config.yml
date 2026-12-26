@@ -6,3 +6,6 @@ contact_links:
   - name: "连续世界使用指南 · Continuous world guide"
     url: "https://github.com/Qianchangrui/EvoTerra/blob/main/docs/CONTINUOUS.md"
     about: "查看模型导入、鼠标选点和报告导出的步骤。Learn how to import a policy, pick a target and export a report."
+  - name: "安全问题 · Security concerns"
+    url: "https://github.com/Qianchangrui/EvoTerra/blob/main/SECURITY.md"
+    about: "请先阅读报告流程，不要公开敏感细节。Read the reporting steps before disclosing any details."
