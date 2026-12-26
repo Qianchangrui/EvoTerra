@@ -39,6 +39,7 @@ import roverSource from "../../examples/vln/rover.py?raw"
 import fieldSource from "../../examples/vln/field.mjs?raw"
 
 type Props = {
+  continuous:(here?:boolean)=>void
   client: WorldClient
   f: Frame
   quality: Quality
@@ -61,7 +62,7 @@ const locales: Record<string, string> = {
   Night: "夜晚",
 }
 const word = (zh: boolean) => (en: string, cn: string) => (zh ? cn : en)
-function Panel({ client, quality, choose }: Props) {
+function Panel({ client, quality, choose,continuous:openContinuous }: Props) {
   const [perScene, per] = useState(8)
   const [evalOpen, setEvalOpen] = useState(false)
   const s = client.snapshot(),
@@ -368,6 +369,9 @@ function Panel({ client, quality, choose }: Props) {
                 onClose={() => setEvalOpen(false)}
               />
             )}
+            <button className="fd-secondary" data-testid="drive-continuous" disabled={!!s.busy} onClick={()=>openContinuous()}>
+              {t("Use this policy in the original continuous world","用此算法进入连续世界（原探索车位）")}
+            </button>
             <UploadPolicy
               token={menu?.token}
               selectedId={candidate}
@@ -1001,7 +1005,7 @@ export default function Dock(props: Props) {
               ))}
             </section>
           ) : report ? (
-            <Results client={client} />
+            <Results client={client} continuous={()=>props.continuous(true)} />
           ) : active ? (
             <Live {...props} />
           ) : (

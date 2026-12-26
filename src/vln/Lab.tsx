@@ -36,7 +36,7 @@ import { validateBundle } from "./validate"
 import { Gauge, Plus } from "lucide-react"
 import type { CustomDepotSpec } from "./depot"
 import type { Registered } from "./protocol"
-import { UploadPolicy, post as postJson } from "./UploadPolicy"
+import { UploadPolicy } from "./UploadPolicy"
 import { EvaluatorModal } from "./EvaluatorModal"
 import template from "../../examples/vln/template.py?raw"
 import pilot from "../../examples/vln/agent.py?raw"
@@ -340,32 +340,13 @@ export function Lab() {
       setBusy(false)
     }
   }
-  // A new upload is selected as B and checked once with a single development frame.
-  async function uploaded(u: Registered, agents: Registered[]) {
+  // Select the entry now. A check or a run explicitly loads the model.
+  function uploaded(u: Registered, agents: Registered[]) {
     setMenu((m) => (m ? { ...m, agents } : m))
     pick(u.id)
     if (baseline === u.id) choose("direct")
-    if (!menu || (u.kind === "python" && !menu.python) || loading) return
-    setBusy(true)
     showError("")
     setJob(undefined)
-    try {
-      setJob(
-        await postJson<Job>("probe", menu.token, {
-          candidate: u.id,
-          baseline: u.id,
-          candidateHash: u.hash,
-          baselineHash: u.hash,
-          suite: "quick",
-          timeoutMs,
-          reuse: false,
-        }),
-      )
-    } catch (e) {
-      showError(message(e))
-    } finally {
-      setBusy(false)
-    }
   }
   async function importSpecs(file: File) {
     try {
@@ -613,7 +594,7 @@ export function Lab() {
                     token={menu?.token}
                     selectedId={candidate}
                     zh={zh}
-                    onUploaded={(u, agents) => void uploaded(u, agents)}
+                    onUploaded={uploaded}
                     onRemoved={(agents) => {
                       setMenu((m) => (m ? { ...m, agents } : m))
                       if (!agents.some((x) => x.id === candidate)) pick("guided")

@@ -237,7 +237,7 @@ export type FieldRequest =
   | { type: "world-begin"; trial: string; mission: Mission; role: Role; sensors: Sensor[] }
   | { type: "world-command"; trial: string; step: number; action: Action }
   | { type: "world-markers"; enabled: boolean }
-  | { type: "world-return"; here: boolean }
+  | { type: "world-return"; here: boolean; continuous?: boolean }
   | { type: "world-reset" }
 export type FieldEvent =
   | { type: "world-planned"; seq: number; plan: Plan }

@@ -4,15 +4,17 @@ import { checkpoint, type Slot } from "../storage/checkpoints"
 import { type Config, defaults } from "../core/config"
 import { frame, mapFrame, type Request, type Response } from "./frames"
 import { csv, report } from "../experiments/export"
-import { WorldDrive, originFor, cleanOrigin } from "../field/drive"
-import type { FieldRequest } from "../field/types"
+import { WorldDrive, originFor, cleanOrigin, stations } from "../field/drive"
+import type { FieldRequest, Station } from "../field/types"
 import { laser } from "../sensors/suite"
 import { LiveDrive, type LiveRequest } from "../field/live"
+import { planLive } from "../field/live-plan"
 
 let sim: Simulation
 // A live policy drives the ordinary streaming world. Autonomy waits until it ends.
 let live: LiveDrive | undefined
 let liveOne = false
+let liveStations: Station[] = []
 // The original drive stays alive, paused and untouched while a policy is being tested.
 let field: WorldDrive | undefined
 let needsLaser = false
@@ -70,6 +72,7 @@ async function save(slot: Slot) {
 }
 function replace(config: Config, snapshot?: Snapshot, keep = false) {
   endLive("The world was replaced")
+  liveStations = []
   const experience = keep && sim && !sim.config.evaluation ? sim.carryExperience() : undefined
   const next = new Simulation(config, snapshot, experience)
   if (!next.obs) next.advance()
@@ -123,8 +126,13 @@ function requestAction() {
     laser: needsLaser ? laser(phy, t, obs!.surface, events.weather) : undefined,
   })
 }
-function endLive(reason: string) {
+function logTurn(why: "released" | "interrupted" | "error" | "stop") {
+  const row = live?.record(why)
+  if (row) emit({ type: "live-vln-record", row })
+}
+function endLive(reason: string, failed = false) {
   if (!live) return
+  logTurn(failed ? "error" : "released")
   const key = live.key
   live.sim.log("Motion", "Live VLN ended · " + reason)
   live = undefined
@@ -142,10 +150,36 @@ function requestLive() {
   emit(event)
 }
 function liveRequest(req: LiveRequest) {
+  if (req.type === "live-vln-export") {
+    emit({ type: "live-vln-exported", format: req.format, active: live?.record("running") })
+    return
+  }
+  if (req.type === "live-vln-plan") {
+    if (field) return
+    paused = true
+    liveOne = false
+    publish(true)
+    emit({
+      type: "live-vln-preview",
+      id: req.id,
+      plan: planLive(sim, req.goal, live?.plan.stations ?? liveStations),
+    })
+    return
+  }
   if (req.type === "live-vln-start") {
     if (field) throw Error("Return to exploration before starting a live policy.")
     endLive("Another policy started")
-    live = new LiveDrive(sim, req.key, req.name, req.sensors, req.instruction, req.evaluators, req.goal)
+    live = new LiveDrive(
+      sim,
+      req.key,
+      req.controller,
+      req.instruction,
+      req.evaluators,
+      req.goal,
+      1,
+      "fresh",
+      liveStations,
+    )
     paused = false
     liveOne = false
     acc = 0
@@ -155,20 +189,27 @@ function liveRequest(req: LiveRequest) {
     return
   }
   if (req.type === "live-vln-stop") {
-    endLive("Stopped")
+    liveStations = req.dismiss ? [] : (live?.plan.stations ?? liveStations)
+    endLive("Stopped", req.failed)
     publish(true)
     return
   }
   if (!live) return
   if (req.type === "live-vln-evaluators") live.setEvaluators(req.specs)
-  else if (req.type === "live-vln-goal") live.setGoal(req.goal)
   else if (live.key !== req.key) return
   else if (req.type === "live-vln-command") {
-    live.command(req.step, req.action)
+    if (req.turn !== live.turn) return
+    live.command(req.step, req.action, req.ms)
     acc = 0
     prev = performance.now()
   } else if (req.type === "live-vln-prompt") {
-    live.prompt(req.instruction)
+    if (live.ended === "rollover") return
+    logTurn("interrupted")
+    live = live.next(req.instruction, req.goal, req.reset)
+    paused = false
+    liveOne = false
+    acc = 0
+    prev = performance.now()
     requestLive()
   }
   publish(true)
@@ -196,6 +237,7 @@ function tickLive(now: number) {
   }
   acc = 0
   liveOne = false
+  if (d.ended) logTurn("stop")
   publish(true)
   requestLive()
 }
@@ -242,6 +284,7 @@ function worldRequest(req: FieldRequest) {
       publish()
       return
     case "world-return": {
+      liveStations = req.continuous && req.here && markers ? stations(field.origin) : []
       if (req.here) {
         if (!field.finished || field.complete().reason === "rollover")
           throw Error("Finish an upright drive before handing back control.")
@@ -256,7 +299,7 @@ function worldRequest(req: FieldRequest) {
       }
       field.close()
       field = undefined
-      paused = previousPause
+      paused = req.continuous || previousPause
       speed = previousSpeed
       sent = -1
       trial = ""

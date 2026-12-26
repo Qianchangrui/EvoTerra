@@ -56,6 +56,26 @@
 .vup .vup-error {
   color: #ffc3a3;
 }
+.vup .vup-limit {
+  color: #cceaa9;
+}
+.vup-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.vup-progress span:first-child,
+.vup-progress progress {
+  grid-column: 1/-1;
+  accent-color: #bdf471;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.vup-progress button {
+  justify-self: end;
+}
 .vevm-veil {
   position: fixed;
   inset: 0;

@@ -4,6 +4,7 @@ import type { Frame, MapFrame, Request } from "../workers/frames"
 import type { Chunk } from "../world/generate"
 import { type Point } from "../core/math"
 import { fmt } from "./format"
+import type { LivePlan } from "../field/live-plan"
 
 // Rasterize only when a new crop arrives, then pan the small bitmap at
 // display rate. Never paint an observation bit as a traversable route.
@@ -184,11 +185,15 @@ export function MapPanel({
   map,
   chunks,
   send,
+  pick,
+  draft,
 }: {
   f: Frame
   map?: MapFrame
   chunks: Chunk[]
   send: (r: Request) => void
+  pick?: (p: Point) => void
+  draft?: LivePlan
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const [startWithHistory] = useState(() => new URLSearchParams(location.search).get("map") === "history")
@@ -196,8 +201,16 @@ export function MapPanel({
     [fold, setFold] = useState(false),
     [large, setLarge] = useState(startWithHistory)
   const [zoom, setZoom] = useState(1)
-  const truth = layer === "truth",
-    history = large && layer === "history"
+  const selecting = !!pick
+  const truth = selecting || layer === "truth",
+    history = !selecting && large && layer === "history"
+  useEffect(() => {
+    if (selecting) {
+      setFold(false)
+      setLayer("truth")
+    }
+  }, [selecting])
+  const scale = (history ? 4 : large ? 9 : 5.45) * zoom
   const archive = useMemo(() => (history && map?.history ? renderHistory(map.history) : null), [map, history])
   const disk = map?.history?.disk
   useEffect(() => {
@@ -207,8 +220,17 @@ export function MapPanel({
   }, [history, send])
   useEffect(() => {
     if (!ref.current || !map) return
-    mapDraw(ref.current, f, map, chunks, truth, (history ? 4 : large ? 9 : 5.45) * zoom, archive)
-  }, [f, map, chunks, truth, fold, large, zoom, archive, history])
+    const preview = f.paused && draft?.at === Math.round(f.t * 60) ? draft : undefined
+    mapDraw(
+      ref.current,
+      preview ? { ...f, goal: preview.goal, path: preview.reference?.points ?? [] } : f,
+      map,
+      chunks,
+      truth,
+      scale,
+      archive,
+    )
+  }, [f, map, chunks, truth, fold, large, scale, archive, history, draft])
   return (
     <section className={"map panel " + (large ? "enlarged " : "") + (fold ? "folded" : "")}>
       <div className="cap">
@@ -235,6 +257,16 @@ export function MapPanel({
             <canvas
               ref={ref}
               aria-busy={history && !archive}
+              className={pick ? "pick-floor" : ""}
+              onClick={(e) => {
+                if (!pick) return
+                const r = e.currentTarget.getBoundingClientRect()
+                pick({
+                  x: f.pose.x + (e.clientX - r.left - r.width / 2) / scale,
+                  z: f.pose.z + (e.clientY - r.top - r.height / 2) / scale,
+                })
+                setLarge(false)
+              }}
               aria-label={truth ? "Ground truth map" : history ? "Coverage history map" : "Robot belief map"}
             />
             <div className="zoom">

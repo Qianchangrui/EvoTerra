@@ -2,19 +2,66 @@ import { CONTROL } from "../core/config"
 import { angle, dist, type Point } from "../core/math"
 import type { Simulation } from "../simulation/simulation"
 import { laser } from "../sensors/suite"
-import { STOP_TICKS, TICKS, parseAction, type Action, type Laser, type Motion, type Sensor } from "../vln/protocol"
+import {
+  STOP_TICKS,
+  TICKS,
+  parseAction,
+  type Action,
+  type Laser,
+  type Motion,
+  type Sensor,
+  type Controller,
+} from "../vln/protocol"
 import { evaluateDefinitions, type CustomMetricDef, type CustomMetricValue } from "../vln/evaluators"
-import { distanceTo, tolerance } from "./scoring"
-import { targetName, targetsFor } from "./targets"
+import { distanceTo } from "./scoring"
+import { planLive, type GoalChoice, type LivePlan, type LiveGoal } from "./live-plan"
 import { WorldMap } from "./planner"
-import { PAD_RADIUS, type Target } from "./types"
+import type { Reference, Station } from "./types"
+export type { GoalChoice, LiveGoal } from "./live-plan"
 
 // A policy drives the ordinary streaming world with no step budget. The explorer, recovery and
 // learning stay suspended while it holds the wheels. The referee-side goal below only feeds the HUD.
-export type LiveGoal = { x: number; z: number; yaw?: number; label: string; tolerance: number }
-export type GoalChoice = "none" | "ahead" | "nearest"
+type Pose2 = Point & { yaw: number }
+export type LiveEnd = "stop" | "rollover" | "interrupted" | "released" | "error" | "running"
+export type ExportFormat = "zip" | "html" | "csv" | "json"
+export type LiveRecord = {
+  turn: number
+  controller: Controller
+  instruction: string
+  memory: "fresh" | "keep" | "reset"
+  seed: number
+  biome: string
+  weather: string
+  startTick: number
+  endTick: number
+  start: Pose2
+  final: Pose2
+  stations: Station[]
+  goal: LiveGoal | null
+  reference: Reference | null
+  track: Point[]
+  sampleEvery: number
+  ended: LiveEnd
+  steps: number
+  decisions: number
+  travel: number
+  elapsed: number
+  collisions: number
+  energyWh: number
+  meanLatencyMs: number | null
+  closest: number | null
+  error: number | null
+  success: boolean | null
+  spl: number | null
+  customScores?: Record<string, CustomMetricValue>
+}
 export type LiveVlnStatus = {
   key: string
+  turn: number
+  choice: GoalChoice
+  stations: Station[]
+  route: Point[]
+  shortest: number | null
   name: string
   phase: "thinking" | "driving" | "idle"
   step: number
@@ -35,19 +82,30 @@ export type LiveRequest =
   | {
       type: "live-vln-start"
       key: string
-      name: string
+      controller: Controller
       instruction: string
-      sensors: Sensor[]
       goal: GoalChoice
       evaluators: CustomMetricDef[]
     }
-  | { type: "live-vln-command"; key: string; step: number; action: Action }
-  | { type: "live-vln-prompt"; key: string; instruction: string }
-  | { type: "live-vln-goal"; goal: GoalChoice }
+  | { type: "live-vln-command"; key: string; turn: number; step: number; action: Action; ms: number }
+  | { type: "live-vln-prompt"; key: string; instruction: string; goal: GoalChoice; reset: boolean }
+  | { type: "live-vln-plan"; id: number; goal: GoalChoice }
+  | { type: "live-vln-export"; format: ExportFormat }
   | { type: "live-vln-evaluators"; specs: CustomMetricDef[] }
-  | { type: "live-vln-stop" }
+  | { type: "live-vln-stop"; failed?: boolean; dismiss?: boolean }
 export type LiveEvent =
-  | { type: "live-vln-observe"; key: string; step: number; instruction: string; motion: Motion; laser?: Laser }
+  | {
+      type: "live-vln-observe"
+      key: string
+      turn: number
+      step: number
+      instruction: string
+      motion: Motion
+      laser?: Laser
+    }
+  | { type: "live-vln-record"; row: LiveRecord }
+  | { type: "live-vln-exported"; format: ExportFormat; active?: LiveRecord }
+  | { type: "live-vln-preview"; id: number; plan: LivePlan }
   | { type: "live-vln-stopped"; key: string; reason: string }
 
 export class LiveDrive {
@@ -60,8 +118,17 @@ export class LiveDrive {
   closest: number | null = null
   ended?: "stop" | "rollover"
   awaiting = false
-  goal: LiveGoal | null = null
-  private target?: Target
+  readonly plan: LivePlan
+  private planner: WorldMap
+  private route: Point[]
+  private sampled: Point[] = []
+  private interval = 1
+  private latency = 0
+  private decisions = 0
+  private initialEnergy: number
+  private biome: string
+  private weather: string
+  private recorded = false
   private ticks = 0
   private limit = 0
   private lastContacts = 0
@@ -74,20 +141,38 @@ export class LiveDrive {
   constructor(
     readonly sim: Simulation,
     readonly key: string,
-    readonly name: string,
-    readonly sensors: Sensor[],
-    public instruction: string,
+    readonly controller: Controller,
+    readonly instruction: string,
     evaluators: CustomMetricDef[],
     choice: GoalChoice,
+    readonly turn = 1,
+    readonly memory: LiveRecord["memory"] = "fresh",
+    stations: Station[] = [],
   ) {
     const p = sim.phy.pose()
     this.initialYaw = sim.obs?.pose.yaw ?? p.yaw
     this.startTick = sim.tick
+    this.initialEnergy = sim.phy.energy
+    this.biome = sim.obs!.surface.biome
+    this.weather = sim.events.weather
     this.start = { x: p.x, z: p.z, yaw: p.yaw }
     this.evaluators = evaluators
-    this.setGoal(choice)
+    this.plan = planLive(sim, choice, stations)
+    this.route = this.plan.reference?.points ?? []
+    this.planner = new WorldMap(sim)
+    this.closest = this.distance(p)
+    this.sampled.push({ x: p.x, z: p.z })
     sim.pilot.mode = "VLN"
-    sim.log("Motion", "Live VLN · " + name + " · exploration suspended")
+    sim.log("Motion", "Live VLN · " + controller.name + " · prompt " + turn)
+  }
+  get goal() {
+    return this.plan.goal
+  }
+  get sensors() {
+    return this.controller.sensors ?? []
+  }
+  get name() {
+    return this.controller.name
   }
   get elapsed() {
     return (this.sim.tick - this.startTick) / 60
@@ -97,41 +182,20 @@ export class LiveDrive {
   }
   private distance(p: Point) {
     if (!this.goal) return null
-    return this.target ? distanceTo(p, this.target) : dist(p, this.goal)
+    return this.plan.target ? distanceTo(p, this.plan.target) : dist(p, this.goal)
   }
-  setGoal(choice: GoalChoice) {
-    const p = this.sim.phy.pose()
-    this.target = undefined
-    this.goal = null
-    if (choice === "ahead")
-      this.goal = {
-        x: p.x + Math.sin(p.yaw) * 15,
-        z: p.z + Math.cos(p.yaw) * 15,
-        label: "15 m ahead",
-        tolerance: PAD_RADIUS,
-      }
-    else if (choice === "nearest") {
-      const list = targetsFor(this.sim, new WorldMap(this.sim))
-      const pick = list.find((t) => t.kind === "pad") ?? list[0]
-      if (pick) {
-        this.target = pick
-        this.goal = {
-          x: pick.x,
-          z: pick.z,
-          ...(pick.kind === "pad" ? { yaw: pick.yaw } : {}),
-          label: targetName(pick, false),
-          tolerance: tolerance(pick),
-        }
-      }
-    }
-    this.closest = this.distance(p)
-  }
-  prompt(instruction: string) {
-    this.instruction = instruction
-    if (this.phase === "idle" && this.ended !== "rollover") {
-      this.phase = "thinking"
-      this.ended = undefined
-    }
+  next(instruction: string, choice: GoalChoice, reset: boolean) {
+    return new LiveDrive(
+      this.sim,
+      this.key,
+      this.controller,
+      instruction,
+      this.evaluators,
+      choice,
+      this.turn + 1,
+      reset ? "reset" : "keep",
+      this.plan.stations,
+    )
   }
   motion(): Motion {
     const s = this.sim,
@@ -151,15 +215,19 @@ export class LiveDrive {
     return {
       type: "live-vln-observe",
       key: this.key,
+      turn: this.turn,
       step: this.step,
       instruction: this.instruction,
       motion: this.motion(),
       laser: this.sensors.includes("lidar") ? laser(phy, t, obs!.surface, events.weather) : undefined,
     }
   }
-  command(step: number, raw: Action) {
-    if (this.phase !== "thinking" || !this.awaiting || step !== this.step) throw Error("Out-of-order policy command.")
+  command(step: number, raw: Action, ms = 0) {
+    if (this.phase !== "thinking" || !this.awaiting || step !== this.step)
+      throw Error("Out-of-order policy command.")
     const action = parseAction(raw)
+    this.latency += ms
+    this.decisions++
     this.action = action
     this.limit = action.stop ? STOP_TICKS : TICKS
     this.ticks = 0
@@ -185,7 +253,8 @@ export class LiveDrive {
           this.actionContacts++
         }
         this.lastContact = phy.collided
-        if (Math.abs(p.roll) > 1.5 || Math.abs(p.pitch) > 1.5 || p.y < s.land.height(p.x, p.z) - 1) rolled = true
+        if (Math.abs(p.roll) > 1.5 || Math.abs(p.pitch) > 1.5 || p.y < s.land.height(p.x, p.z) - 1)
+          rolled = true
         const d = this.distance(p)
         if (d !== null) this.closest = Math.min(this.closest ?? Infinity, d)
       },
@@ -195,6 +264,15 @@ export class LiveDrive {
       this.previous = action
       this.lastContacts = this.actionContacts
       this.step++
+      if (this.step % this.interval === 0) {
+        this.sampled.push({ x: previous.x, z: previous.z })
+        if (this.sampled.length >= 512) {
+          this.sampled = this.sampled.filter((_, i) => i % 2 === 0)
+          this.interval *= 2
+        }
+      }
+      if (this.plan.target && this.step % 5 === 0 && !rolled && !action.stop)
+        this.route = this.planner.plan(this.plan.target, null).points
       if (rolled) {
         this.phase = "idle"
         this.ended = "rollover"
@@ -212,6 +290,11 @@ export class LiveDrive {
     const face = this.goal ? (this.goal.yaw ?? Math.atan2(this.goal.x - p.x, this.goal.z - p.z)) : null
     const out: LiveVlnStatus = {
       key: this.key,
+      turn: this.turn,
+      choice: this.plan.choice,
+      stations: this.plan.stations,
+      route: this.route,
+      shortest: this.plan.reference?.distance ?? null,
       name: this.name,
       phase: this.phase,
       step: this.step,
@@ -235,23 +318,73 @@ export class LiveDrive {
         instruction: this.instruction,
         start: this.start,
         final: { x: p.x, z: p.z, yaw: p.yaw },
-        track: [],
+        track: this.sampled,
         goal: this.goal
           ? { x: this.goal.x, z: this.goal.z, tolerance: this.goal.tolerance, yaw: this.goal.yaw }
           : null,
         trackGoalDist: this.closest === null ? [] : [this.closest],
         finalGoalDist: error,
-        reference: null,
-        shortest: null,
+        reference: this.plan.reference?.points ?? null,
+        shortest: this.plan.reference?.distance ?? null,
         reason: this.ended ?? "live",
         travel: this.travel,
         collisions: this.collisions,
         elapsed: this.elapsed,
         steps: this.step,
         maxSteps: Math.max(1, this.step),
-        energyWh: this.sim.phy.energy,
-        meanLatencyMs: 0,
+        energyWh: this.sim.phy.energy - this.initialEnergy,
+        meanLatencyMs: this.latency / Math.max(this.decisions, 1),
       })
     return out
+  }
+  record(reason: LiveEnd): LiveRecord | undefined {
+    if (this.recorded) return
+    const ended = this.ended ?? reason
+    if (ended !== "running") this.recorded = true
+    const { error, goal, customScores, shortest } = this.status()
+    const success =
+      goal && !this.plan.issue && error !== null && (ended === "stop" || ended === "rollover")
+        ? ended === "stop" && error <= goal.tolerance
+        : null
+    const spl =
+      success === null || shortest === null || shortest === 0
+        ? null
+        : success
+          ? shortest / Math.max(this.travel, shortest)
+          : 0
+    const { x, z, yaw } = this.sim.phy.pose()
+    const track = this.sampled.slice()
+    if (dist(track[track.length - 1], { x, z }) > 0) track.push({ x, z })
+    return {
+      turn: this.turn,
+      controller: this.controller,
+      instruction: this.instruction,
+      memory: this.memory,
+      seed: this.sim.config.seed,
+      biome: this.biome,
+      weather: this.weather,
+      startTick: this.startTick,
+      endTick: this.sim.tick,
+      start: this.start,
+      final: { x, z, yaw },
+      stations: this.plan.stations,
+      goal,
+      reference: this.plan.reference,
+      track,
+      sampleEvery: this.interval,
+      ended,
+      steps: this.step,
+      decisions: this.decisions,
+      travel: this.travel,
+      elapsed: this.elapsed,
+      collisions: this.collisions,
+      energyWh: this.sim.phy.energy - this.initialEnergy,
+      meanLatencyMs: this.decisions ? this.latency / this.decisions : null,
+      closest: this.closest,
+      error,
+      success,
+      spl,
+      customScores,
+    }
   }
 }

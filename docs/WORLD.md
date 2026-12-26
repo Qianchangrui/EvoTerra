@@ -1,5 +1,7 @@
 # VLN Drive
 
+Click a colored marker in the reference map to select its goal. Expand the map for landmarks. To keep driving after an upright trial, choose **Continue from here with a new instruction** in Results. The continuous world retains the final vehicle pose, simulation clock and visible stations. [连续世界操作指南](CONTINUOUS.md) · [Example prompts](EVOTERRA_PROMPT.md)
+
 [Project](../README.md) · [Controller folder](../algorithms/vln/) · [VLN Lab](VLN.md) · [24 paired trials](../public/assets/world-report.html) · [Evidence and limits](../experiments/evidence/world/README.md)
 
 Use a local language-navigation algorithm to drive the original simulated rover. Give it one object description or one set of directions. During the trial your controller chooses every action. Follow the body through the world, inspect what the policy actually received and compare its path to the reference. The evaluation runs locally. There is no physical vehicle connection.

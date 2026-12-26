@@ -8,6 +8,7 @@ import {
   Eye,
   Focus,
   Hash,
+  Infinity as Infinite,
   Layers3,
   Maximize,
   Minimize,
@@ -109,7 +110,13 @@ function App() {
   })
   const [liveClient] = useState(() => new LiveVlnClient(send, () => scene.current, warn))
   const liveState = useSyncExternalStore(liveClient.subscribe, liveClient.snapshot)
-  const liveId = liveState.controllerId && liveState.controllerId !== "D* Lite" && liveState.controllerId !== "A*"
+  const autoOpen = useRef(query.has("continuous") && !query.has("drive"))
+  useEffect(() => {
+    if (!autoOpen.current || !f || f.field || !liveState.menu) return
+    autoOpen.current = false
+    const id = query.get("agent")
+    liveClient.open(query.has("pause"), false, liveState.menu.agents.find((a) => a.id === id)?.id)
+  }, [f, liveState.menu, liveClient])
   const history = useSyncExternalStore(world.subscribe, world.reviewSnapshot)
   const recording = f?.field ? history?.result : undefined
   const seed = recording?.seed ?? f?.config.seed
@@ -200,7 +207,7 @@ function App() {
         fresh,
         config: { ...defaults, seed, archiveGain, biome: BIOMES.includes(biome) ? biome : defaults.biome },
       })
-      if (query.has("pause")) send({ type: "pause", paused: true })
+      if (query.has("pause") || query.has("continuous")) send({ type: "pause", paused: true })
     }
     if (id === "forest" || id === "rocks" || id === "passage" || id === "desert") {
       recordedIncident(id, request.signal)
@@ -262,9 +269,22 @@ function App() {
     }
   }, [quality, view, lines, !!f?.field])
   const paused = f?.paused ?? false
+  const liveLocked =
+    liveState.panelOpen &&
+    (!f?.liveVln ||
+      !!liveState.busy ||
+      !!liveState.plan ||
+      liveState.picking ||
+      liveState.planning ||
+      f.liveVln.phase === "idle")
+  const liveGoal = liveState.plan ? liveState.plan.goal : f?.liveVln?.goal
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        if (liveState.picking) {
+          liveClient.cancelPick()
+          return
+        }
         close()
         hide(false)
         return
@@ -278,6 +298,7 @@ function App() {
       )
         return
       if (e.code === "Space") {
+        if (liveLocked) return
         if ((e.target as HTMLElement)?.tagName === "BUTTON") return
         e.preventDefault()
         send({ type: "pause", paused: !paused })
@@ -287,7 +308,7 @@ function App() {
     }
     window.addEventListener("keydown", key)
     return () => window.removeEventListener("keydown", key)
-  }, [paused, dialog, send])
+  }, [paused, dialog, send, liveClient, liveState.picking, liveLocked])
   return (
     <main className={hidden ? "immersive" : f?.field ? "field-mode" : ""}>
       {f && !hidden && (
@@ -301,8 +322,7 @@ function App() {
             driving={!!f.field}
             onDrive={() => {
               if (view === "Sensors") look("Follow")
-              void liveClient.stop()
-              world.open()
+              void liveClient.stop().then(() => world.open())
             }}
           />
           <div className={"readouts" + (String(seed).length > 4 ? " long-seed" : "")}>
@@ -312,15 +332,19 @@ function App() {
                 ? history?.zh
                   ? "复盘"
                   : "Review"
-                : f.field?.phase === "preview"
-                  ? "Preview"
-                  : f.field?.phase === "done"
-                    ? "Finished"
-                    : paused
-                      ? "Paused"
-                      : f.field?.phase === "thinking"
-                        ? "VLN"
-                        : "Running"}
+                : f.liveVln?.phase === "idle"
+                  ? liveState.zh
+                    ? "已停车"
+                    : "Stopped"
+                  : f.field?.phase === "preview"
+                    ? "Preview"
+                    : f.field?.phase === "done"
+                      ? "Finished"
+                      : paused
+                        ? "Paused"
+                        : f.field?.phase === "thinking"
+                          ? "VLN"
+                          : "Running"}
             </span>
             <div className="topMetric">
               <Clock3 />
@@ -365,21 +389,23 @@ function App() {
               </div>
               <button
                 className="play"
-                disabled={f.field?.phase === "preview" || f.field?.phase === "done"}
+                disabled={liveLocked || f.field?.phase === "preview" || f.field?.phase === "done"}
                 aria-label={paused ? "Resume" : "Pause"}
                 title={paused ? "Resume (Space)" : "Pause (Space)"}
                 onClick={() => send({ type: "pause", paused: !paused })}
               >
                 {paused ? <Play fill="currentColor" /> : <Pause fill="currentColor" />}
               </button>
-              {paused && (!f.field || f.field.phase === "thinking" || f.field.phase === "driving") && (
-                <button
-                  title={f.field ? "Advance one VLN decision" : "Advance 0.1 s"}
-                  onClick={() => send({ type: "step" })}
-                >
-                  <SkipForward />
-                </button>
-              )}
+              {paused &&
+                !liveLocked &&
+                (!f.field || f.field.phase === "thinking" || f.field.phase === "driving") && (
+                  <button
+                    title={f.field ? "Advance one VLN decision" : "Advance 0.1 s"}
+                    onClick={() => send({ type: "step" })}
+                  >
+                    <SkipForward />
+                  </button>
+                )}
             </div>
           )}
           {!f.field && (
@@ -401,7 +427,16 @@ function App() {
         </header>
       )}
       <div className="stage">
-        <canvas ref={canvas} id="world" aria-label="Live 3D simulation" />
+        <canvas
+          ref={canvas}
+          id="world"
+          aria-label="Live 3D simulation"
+          className={liveState.picking ? "pick-floor" : ""}
+          onClick={(ev) => {
+            if (liveState.picking && !hidden && !f?.field)
+              liveClient.pick(scene.current?.pickFloor(ev.clientX, ev.clientY))
+          }}
+        />
         {!f && (
           <div className="loading">
             <img src="./mark.svg" alt="" />
@@ -415,84 +450,148 @@ function App() {
               <>
                 {f.field ? (
                   <Suspense fallback={null}>
-                    <Dock client={world} f={f} chunks={chunks.current} quality={quality} choose={choose} />
+                    <Dock
+                      client={world}
+                      f={f}
+                      chunks={chunks.current}
+                      quality={quality}
+                      choose={choose}
+                      continuous={(here = false) => {
+                        const { candidate, zh, result } = world.snapshot()
+                        const lastGoal = result?.mission.goal
+                        const nextSign =
+                          here && lastGoal?.kind === "pad"
+                            ? lastGoal.color === "blue"
+                              ? "green"
+                              : "blue"
+                            : undefined
+                        world.returnToWorld(here, true)
+                        liveClient.update({ zh })
+                        void liveClient.refresh()
+                        liveClient.open(
+                          false,
+                          false,
+                          candidate,
+                          candidate === "odometry" ? undefined : nextSign,
+                        )
+                      }}
+                    />
                   </Suspense>
                 ) : (
                   <>
                     <div className="left">
-                      <Robot f={f} />
-                      <MapPanel f={f} map={map.current} chunks={chunks.current} send={send} />
+                      <Robot f={f} objective={liveState.panelOpen ? (liveGoal?.label ?? "VLN") : undefined} />
+                      <MapPanel
+                        f={f}
+                        map={map.current}
+                        chunks={chunks.current}
+                        send={send}
+                        pick={liveState.picking ? (p) => liveClient.pick(p) : undefined}
+                        draft={liveState.plan}
+                      />
                     </div>
-                    <div className="right">
-                      <Intelligence f={f} open={dashboard} />
-                      <section className="panel tools">
-                        <div className="planner">
-                          <Waypoints />
-                          <label>Planner</label>
-                          <select
-                            aria-label="Navigation planner"
-                            value={liveId ? liveState.controllerId : f.config.planner}
-                            onChange={(e) => void liveClient.selectController(e.target.value)}
-                          >
-                            <option>D* Lite</option>
-                            <option>A*</option>
-                            {liveState.menu && (
-                              <>
-                                {liveState.menu.agents.some((a) => !a.example) && (
-                                  <optgroup label="My VLN policies">
+                    {liveState.panelOpen ? (
+                      <LiveVlnPanel
+                        client={liveClient}
+                        f={f}
+                        onPick={() => {
+                          if (view === "Sensors") look("Follow")
+                          show(true)
+                          liveClient.beginPick(paused)
+                        }}
+                      />
+                    ) : (
+                      <div className="right">
+                        <Intelligence f={f} open={dashboard} />
+                        <section className="panel tools">
+                          <div className="planner">
+                            <Waypoints />
+                            <label>Planner</label>
+                            <select
+                              aria-label="Navigation planner"
+                              value={f.config.planner}
+                              onChange={(e) => liveClient.choose(e.target.value, paused)}
+                            >
+                              <option>D* Lite</option>
+                              <option>A*</option>
+                              {liveState.menu && (
+                                <>
+                                  {liveState.menu.agents.some((a) => !a.example) && (
+                                    <optgroup label="My VLN policies">
+                                      {liveState.menu.agents
+                                        .filter((a) => !a.example)
+                                        .map((a) => (
+                                          <option key={a.id} value={a.id}>
+                                            {a.name} · {a.kind === "python" ? "PY" : "JS"}
+                                          </option>
+                                        ))}
+                                    </optgroup>
+                                  )}
+                                  <optgroup label="VLN examples">
                                     {liveState.menu.agents
-                                      .filter((a) => !a.example)
+                                      .filter((a) => a.example)
                                       .map((a) => (
                                         <option key={a.id} value={a.id}>
                                           {a.name} · {a.kind === "python" ? "PY" : "JS"}
                                         </option>
                                       ))}
                                   </optgroup>
-                                )}
-                                <optgroup label="VLN examples">
-                                  {liveState.menu.agents
-                                    .filter((a) => a.example)
-                                    .map((a) => (
-                                      <option key={a.id} value={a.id}>
-                                        {a.name} · {a.kind === "python" ? "PY" : "JS"}
-                                      </option>
-                                    ))}
-                                </optgroup>
-                              </>
-                            )}
-                          </select>
-                        </div>
-                        <button
-                          title="Place a physical roadblock on the active route"
-                          onClick={() => send({ type: "block" })}
-                        >
-                          <TriangleAlert />
-                          Block route
-                        </button>
-                        {liveState.menu && (
-                          <>
+                                </>
+                              )}
+                            </select>
+                          </div>
+                          {liveState.menu && (
                             <button
-                              title="Upload a VLN policy and drive with it"
-                              onClick={() => liveClient.update({ uploadOpen: !liveState.uploadOpen })}
+                              className="continuous-open"
+                              data-testid="continuous-open"
+                              onClick={() => liveClient.open(paused)}
                             >
-                              <Upload />
-                              {liveState.zh ? "上传 VLN" : "Upload VLN"}
+                              <Infinite />
+                              {liveState.zh ? "连续世界" : "Continuous world"}
                             </button>
-                            <button
-                              title="Switch on OE and other custom metrics"
-                              onClick={() => liveClient.update({ evalOpen: true })}
-                            >
-                              <Gauge />
-                              {liveState.zh ? "自定义评测 (OE…)" : "Custom eval (OE…)"}
-                              {(liveState.menu.evaluators ?? []).filter((m) => m.enabled).length
-                                ? " · " + (liveState.menu.evaluators ?? []).filter((m) => m.enabled).length
-                                : ""}
-                            </button>
-                          </>
-                        )}
-                      </section>
-                      <LiveVlnPanel client={liveClient} f={f} />
-                    </div>
+                          )}
+                          <button
+                            title="Place a physical roadblock on the active route"
+                            onClick={() => send({ type: "block" })}
+                          >
+                            <TriangleAlert />
+                            Block route
+                          </button>
+                          {liveState.menu && (
+                            <>
+                              <button
+                                title="Upload a VLN policy and drive with it"
+                                onClick={() => liveClient.open(paused, true)}
+                              >
+                                <Upload />
+                                {liveState.zh ? "上传 VLN" : "Upload VLN"}
+                              </button>
+                              <button
+                                title="Switch on OE and other custom metrics"
+                                onClick={() => liveClient.update({ evalOpen: true })}
+                              >
+                                <Gauge />
+                                {liveState.zh ? "自定义评测 (OE…)" : "Custom eval (OE…)"}
+                                {(liveState.menu.evaluators ?? []).filter((m) => m.enabled).length
+                                  ? " · " + (liveState.menu.evaluators ?? []).filter((m) => m.enabled).length
+                                  : ""}
+                              </button>
+                            </>
+                          )}
+                        </section>
+                      </div>
+                    )}
+                    {!liveState.panelOpen && liveState.menu && (
+                      <button className="continuous-mobile" onClick={() => liveClient.open(paused)}>
+                        <Infinite />
+                        {liveState.zh ? "连续世界" : "Continuous world"}
+                      </button>
+                    )}
+                    {liveState.picking && (
+                      <button className="pick-hint" onClick={() => liveClient.cancelPick()}>
+                        {liveState.zh ? "点选地面或左下角地图 · 取消 Esc" : "Pick ground or map · Cancel Esc"}
+                      </button>
+                    )}
                   </>
                 )}
                 <div className="views" role="group" aria-label="Camera view">
@@ -541,6 +640,17 @@ function App() {
                       }
                     }}
                   />
+                ) : liveState.panelOpen ? (
+                  <div className="target">
+                    <Infinite />
+                    <b>{liveState.zh ? "连续世界" : "Continuous world"}</b>
+                    {liveGoal && (
+                      <>
+                        <i />
+                        <span>{Math.hypot(liveGoal.x - f.pose.x, liveGoal.z - f.pose.z).toFixed(1)} m</span>
+                      </>
+                    )}
+                  </div>
                 ) : (
                   <Target f={f} />
                 )}

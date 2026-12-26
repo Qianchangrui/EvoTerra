@@ -1,4 +1,6 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { type ImportProgress, transferModel } from "./folder-import"
+import { CODE_BYTES, fileSize } from "./package"
 import { FolderUp, Trash2, Upload } from "lucide-react"
 import type { Registered } from "./protocol"
 import "./upload.css"
@@ -17,7 +19,7 @@ function base64(bytes: Uint8Array) {
   return btoa(text)
 }
 const encode = async (file: Blob) => base64(new Uint8Array(await file.arrayBuffer()))
-const skip = /(^|\/)(__pycache__|\.git|node_modules|\.venv)(\/|$)|\.pyc$|(^|\/)\.DS_Store$/
+const skip = /(^|\/)(__pycache__|\.[^/]+|node_modules|__MACOSX)(\/|$)|\.pyc$/
 export async function post<T>(path: string, token: string, body: unknown): Promise<T> {
   const response = await fetch("./__vln/" + path, {
     method: "POST",
@@ -37,6 +39,10 @@ export function UploadPolicy({ token, selectedId, zh, onUploaded, onRemoved, onE
   const t = (en: string, cn: string) => (zh ? cn : en)
   const file = useRef<HTMLInputElement>(null),
     folder = useRef<HTMLInputElement>(null)
+  const abort = useRef<AbortController | null>(null)
+  const [progress, show] = useState<ImportProgress>()
+  const [message, notice] = useState("")
+  useEffect(() => () => abort.current?.abort(), [])
   const [busy, setBusy] = useState(false),
     [drag, setDrag] = useState(false),
     [error, setError] = useState("")
@@ -78,26 +84,72 @@ export function UploadPolicy({ token, selectedId, zh, onUploaded, onRemoved, onE
   }
   async function files(list: File[], folderMode = false) {
     try {
-      if (!list.length) return
+      if (!list.length || busy || abort.current || !token) return
+      notice("")
+      setError("")
       if (folderMode || list.some((f) => f.webkitRelativePath)) {
-        const rel = list.map((f) => ({ f, path: f.webkitRelativePath || f.name })).filter((x) => !skip.test(x.path))
+        const rel = list
+          .map((f) => ({ f, path: f.webkitRelativePath || f.name }))
+          .filter((x) => !skip.test(x.path))
         if (!rel.length) throw new Error(t("No usable files in that folder.", "该文件夹里没有可用文件。"))
-        if (rel.length > 200) throw new Error(t("Too many files. Zip the model folder instead.", "文件太多，请压缩成 .zip 再上传。"))
         const name = rel[0].path.split("/")[0]
+        if (
+          rel.some(({ f }) => f.size > CODE_BYTES) ||
+          rel.reduce((n, x) => n + x.f.size, 0) > CODE_BYTES ||
+          rel.length > 64
+        ) {
+          const current = new AbortController()
+          abort.current = current
+          setBusy(true)
+          try {
+            const result = await transferModel(token, name, rel, current.signal, show, zh)
+            notice(
+              t("Imported locally · ", "本机导入完成 · ") + fileSize(rel.reduce((n, x) => n + x.f.size, 0)),
+            )
+            onUploaded(result.uploaded, result.agents)
+          } catch (e) {
+            if (current.signal.aborted) notice(t("Import canceled.", "已取消导入。"))
+            else if (zh && String(e).includes("already exists"))
+              fail("模型已存在。请为新文件夹改名，原模型已保留。")
+            else throw e
+          } finally {
+            abort.current = null
+            setBusy(false)
+            show(undefined)
+          }
+          return
+        }
         return upload(
           {
             kind: "folder",
             folderName: name,
-            files: await Promise.all(rel.map(async (x) => ({ path: x.path, contentBase64: await encode(x.f) }))),
+            files: await Promise.all(
+              rel.map(async (x) => ({ path: x.path, contentBase64: await encode(x.f) })),
+            ),
           },
           name,
         )
       }
       if (list.length > 1)
-        throw new Error(t("Drop one file, or choose a folder.", "一次放入一个文件，多个文件请用“上传模型文件夹”。"))
+        throw new Error(
+          t("Drop one file, or choose a folder.", "一次放入一个文件，多个文件请用“上传模型文件夹”。"),
+        )
       const f = list[0]
+      if (
+        f.size > (/\.zip$/i.test(f.name) ? 96 * 1024 ** 2 : CODE_BYTES) ||
+        /\.(pt|pth|ckpt|onnx|gguf|safetensors|bin)$/i.test(f.name)
+      )
+        throw Error(
+          t(
+            "Put weights alongside agent.py or agent.mjs. Use Upload model folder, without zipping it.",
+            "请将权重和 agent.py 或 agent.mjs 放在同一目录，选择「上传模型文件夹」，无需压缩。",
+          ),
+        )
       if (/\.zip$/i.test(f.name))
-        return upload({ kind: "archive", folderName: f.name.replace(/\.zip$/i, ""), zipBase64: await encode(f) }, f.name)
+        return upload(
+          { kind: "archive", folderName: f.name.replace(/\.zip$/i, ""), zipBase64: await encode(f) },
+          f.name,
+        )
       return upload({ kind: "single", filename: f.name, contentBase64: await encode(f) }, f.name)
     } catch (e) {
       fail(e)
@@ -147,10 +199,33 @@ export function UploadPolicy({ token, selectedId, zh, onUploaded, onRemoved, onE
           </button>
         )}
       </div>
+      {progress && (
+        <div className="vup-progress" role="status">
+          <span>{progress.finishing ? t("Checking files…", "正在校验文件…") : progress.name}</span>
+          <progress
+            aria-label={t("Model import", "模型导入")}
+            max={progress.total || 1}
+            value={progress.sent}
+          />
+          <span>
+            {fileSize(progress.sent)} / {fileSize(progress.total)}
+          </span>
+          <button type="button" disabled={progress.finishing} onClick={() => abort.current?.abort()}>
+            {t("Cancel import", "取消导入")}
+          </button>
+        </div>
+      )}
+      {message && <small role="status">{message}</small>}
+      <small className="vup-limit">
+        {t(
+          "Large weights · Choose the unzipped folder with agent.py or agent.mjs. Up to 32 GiB per asset, 64 GiB total. Local only.",
+          "大权重 · 选择含 agent.py 或 agent.mjs 的未压缩文件夹，单个资源 ≤ 32 GiB，整包 ≤ 64 GiB。仅在本机导入。",
+        )}
+      </small>
       <small>
         {t(
-          "Drop a file here too. After upload it is selected and ready to run. Code runs locally with your permissions.",
-          "也可以直接拖入文件。上传后会自动选中，可直接使用。代码以你的本机权限运行，请只上传可信代码。",
+          "Import selects your policy. Checking or running it executes code with your local permissions. Use trusted code only.",
+          "导入后自动选中，检测或运行时才加载。代码以你的本机权限执行，请只导入可信代码。",
         )}
       </small>
       {error && (

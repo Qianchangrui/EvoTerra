@@ -195,7 +195,7 @@ export function TrialGrid({ client }: { client: WorldClient }) {
     </div>
   )
 }
-export function Results({ client }: { client: WorldClient }) {
+export function Results({ client,continuous }: { client: WorldClient;continuous:()=>void }) {
   const { result: r, rows, historic, imported, zh } = client.snapshot()
   if (!r) return null
   const t = (en: string, cn: string) => (zh ? cn : en)
@@ -452,6 +452,12 @@ export function Results({ client }: { client: WorldClient }) {
               ))}
             </select>
           </label>
+        )}
+        {!historic && r.candidate.trip.reason !== "rollover" && (
+          <button className="fd-secondary" data-testid="drive-continue-here" onClick={continuous}>
+            <ArrowUpRight/>
+            {t("Continue from here with a new instruction","从终点进入连续世界，发送下一句")}
+          </button>
         )}
         {!historic && r.candidate.trip.reason !== "rollover" && (
           <button className="fd-plain" onClick={() => client.returnToWorld(true)}>

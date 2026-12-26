@@ -46,7 +46,7 @@ export function Row({ label, children, icon }: { label: string; children: ReactN
     </div>
   )
 }
-export function Robot({ f }: { f: Frame }) {
+export function Robot({ f, objective }: { f: Frame; objective?: string }) {
   const o = f.obs,
     m = f.metrics,
     [fold, set] = useState(false)
@@ -100,7 +100,7 @@ export function Robot({ f }: { f: Frame }) {
               {f.mode}
             </span>
           </Row>
-          <Row label="Objective">{f.goal ? "Explore frontier" : "Local scan"}</Row>
+          <Row label="Objective">{objective ?? (f.goal ? "Explore frontier" : "Local scan")}</Row>
           <Row label="Area mapped">{fmt(m.area, 0)} m²</Row>
         </div>
       )}

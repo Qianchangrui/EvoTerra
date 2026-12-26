@@ -2,7 +2,7 @@
 
 The [world recordings](world/README.md) contain 24 simulated navigation comparisons, a 100-trial continuous run, replay checks, a missed stop, an RGB-D and LiDAR example and the same controller files tested on the Depot. The [paired report](../../public/assets/world-report.html) and [continuous report](../../public/assets/world-100.html) open directly from disk. The [pre-Drive test record](v2-tests.json) preserves the earlier 85-test suite.
 
-The [VLN evidence directory](vln/README.md) contains paired controller runs, language probes, physical replay checks, CSVs and a sample RGB-D action sequence. [The original test record](v1-tests.json) is preserved separately from the current combined [test record](tests.json).
+The [VLN evidence directory](vln/README.md) contains paired controller runs, language probes, physical replay checks, CSVs and a sample RGB-D action sequence. The [original test record](v1-tests.json), [Drive test record](tests.json) and [continuous world test record](continuous-tests.json) preserve separate Vitest runs.
 
 These local measurements accompany [the acceptance report](../../docs/VALIDATION.md). The archive contains compact evidence from actual executions. Full raw headless runs stay in `experiments/runs/` on the machine that executed them. They are ignored by Git because the replay journals can grow to hundreds of megabytes. All wall-clock timestamps use UTC. Simulation times use seconds.
 
@@ -41,6 +41,7 @@ These local measurements accompany [the acceptance report](../../docs/VALIDATION
 | [offline.json](offline.json) | Cold start of the extracted compiled edition in Chrome, local HTTP requests, and one control step in each of four saved cases. |
 | [media.json](media.json) | Chrome image decode sizes, video metadata, successful seeks and SHA-256 digests from `npm run verify:media`. |
 | [tests.json](tests.json) | Vitest result with file basenames, recorded test names, statuses and per-test timing. |
+| [continuous-tests.json](continuous-tests.json) | 125 tests in 23 files covering the earlier functionality, continuous navigation, package transfer and exports. Absolute paths are omitted. |
 | [sample/](sample/) | Example journals, configuration and metrics from a 150-second run. Open the JSONL files under **Experiments → Archive**. |
 
 Run `npm run verify:evidence` to recompute group statistics, compare repeats, validate checkpoint fingerprints and trajectories, check the trace summaries, and check local documentation links and media. This checks internal consistency. To repeat an experiment use the commands in [the validation report](../../docs/VALIDATION.md). To audit your own finished run use `npm run verify:run -- path/to/run`. Keep the run directory intact until the checkpoint and all journals have been checked.

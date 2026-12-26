@@ -1,5 +1,7 @@
 # VLN Lab
 
+For large checkpoints, import an uncompressed model folder or place the folder directly under `algorithms/vln/`. The import selects the entry. **Check one step** and **Run comparison** execute the selected code. [大权重与连续世界](CONTINUOUS.md) · [Example prompts](EVOTERRA_PROMPT.md)
+
 [Project](../README.md) · [Add a policy](../algorithms/vln/) · [Working example](../examples/vln/agent.py) · [Recorded comparisons](../experiments/evidence/vln/README.md)
 
 Use this lab to answer a specific question about a visual language navigation (VLN) controller. Can it follow an instruction, choose the requested route, and stop at the right location? The local **Depot v1** task has a six-wheel robot, an optional RGB-D camera, optional LiDAR and English instructions. Each policy receives its requested observations before every decision.

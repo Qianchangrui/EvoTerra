@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [exploration, navigation]
+        suite: [exploration, navigation, continuous]
     env:
       BROWSER_CHANNEL: chromium
       EVOTERRA_SOFTWARE_RENDERING: "1"
@@ -64,6 +64,8 @@ jobs:
         run: npm run test:vln-browser
       - if: matrix.suite == 'navigation'
         run: npm run test:world-browser
+      - if: matrix.suite == 'continuous'
+        run: npm run test:continuous-browser
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
@@ -72,4 +74,5 @@ jobs:
             .local/browser/
             .local/vln-browser/*.png
             .local/world-browser-*/*.png
+            .local/continuous-browser-*/*.png
           if-no-files-found: ignore

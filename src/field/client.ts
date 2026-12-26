@@ -329,7 +329,6 @@ export class WorldClient {
       inspect: undefined,
       error: "",
     })
-    void this.inspect()
   }
   applyRemoved(agents: Registered[]) {
     const menu = this.state.menu
@@ -743,11 +742,11 @@ export class WorldClient {
     })
     this.send({ type: "world-reset" })
   }
-  returnToWorld(here = false) {
+  returnToWorld(here = false, continuous = false) {
     if (this.key || this.batch) return
     this.epoch++
     this.seq++
-    this.send({ type: "world-return", here })
+    this.send({ type: "world-return", here, continuous })
   }
   abandon = () => {
     if (!this.key || !this.state.menu) return

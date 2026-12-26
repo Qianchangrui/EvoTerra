@@ -10,6 +10,7 @@ import { buildCustomDepotTasks, type CustomDepotSpec } from "../../src/vln/depot
 import { folder, listAlgorithms, publicInfo, pythonPath, root, selectAlgorithm } from "./discovery.ts"
 import { getReport, listRuns, newId } from "./registry.ts"
 import { deletePolicy, uploadPolicy } from "./upload.ts"
+import { FolderTransfer } from "./transfer.ts"
 import {
   deleteEvaluator,
   listEvaluators,
@@ -22,8 +23,7 @@ import { WorldService } from "../field/service.ts"
 import { seriesZip } from "../field/bundle.ts"
 import { downloadWorld, readWorld, sequenceRows, storedRows, worldFolder } from "../field/archive.ts"
 
-// A local control surface for pre-existing files. There is deliberately no endpoint to
-// upload source, specify a path or interpreter, supply command lines or write a file.
+// Uploads and policy execution are limited to this local runner and its registry.
 function sameMachine(req: IncomingMessage) {
   const address = req.socket.remoteAddress?.replace(/^::ffff:/, "") ?? ""
   const host = req.headers.host ?? "",
@@ -59,12 +59,14 @@ function send(res: ServerResponse, status: number, value: unknown) {
 export function install(server: ViteDevServer | PreviewServer) {
   const world = new WorldService()
   const liveService = new LiveVlnService()
+  const transfer = new FolderTransfer()
   let job: Job | undefined, child: ChildProcess | undefined
   const token = randomBytes(32).toString("hex")
   function stop() {
     if (child?.connected) child.send("cancel", () => {})
   }
   server.httpServer?.once("close", () => {
+    transfer.close()
     stop()
     void liveService.stop()
     void world.cancel(undefined, "Local runner closed")
@@ -85,12 +87,32 @@ export function install(server: ViteDevServer | PreviewServer) {
         }
         return send(res, 200, state)
       }
-      if (req.method === "GET" && path === "/evaluators") return send(res, 200, { evaluators: listEvaluators() })
+      if (req.method === "GET" && path === "/evaluators")
+        return send(res, 200, { evaluators: listEvaluators() })
       if (req.method === "GET" && path === "/status") return send(res, 200, { job })
       if (req.method === "GET" && path.startsWith("/reports/"))
         return send(res, 200, getReport(path.slice("/reports/".length)))
       if (req.method !== "POST" || req.headers["x-evoterra-session"] !== token)
         return send(res, 403, { error: "Refresh the local session." })
+      if (path.startsWith("/upload/")) {
+        if (path === "/upload/cancel") return send(res, 200, { ok: transfer.cancel((await body(req)).id) })
+        if (child || world.active || liveService.active)
+          return send(res, 409, { error: "Finish the running evaluation before uploading." })
+        if (path === "/upload/start") return send(res, 200, transfer.start(await body(req, 65536)))
+        if (path === "/upload/finish") return send(res, 200, transfer.finish((await body(req)).id))
+        if (path === "/upload/part") {
+          if (req.headers["content-type"] !== "application/octet-stream")
+            throw Error("Expected a binary model part.")
+          const result = await transfer.part(
+            String(req.headers["x-evoterra-transfer"]),
+            Number(req.headers["x-evoterra-index"]),
+            Number(req.headers["x-evoterra-offset"]),
+            req,
+          )
+          return send(res, 200, result)
+        }
+        throw Error("Unknown upload request.")
+      }
       const request = await body(
         req,
         path === "/upload"
@@ -121,8 +143,10 @@ export function install(server: ViteDevServer | PreviewServer) {
       }
       if (path === "/evaluators/toggle")
         return send(res, 200, { evaluators: toggleEvaluator(String(request.id), request.enabled === true) })
-      if (path === "/evaluators/save") return send(res, 200, { evaluators: saveFormulaEvaluator(request.def) })
-      if (path === "/evaluators/delete") return send(res, 200, { evaluators: deleteEvaluator(String(request.id)) })
+      if (path === "/evaluators/save")
+        return send(res, 200, { evaluators: saveFormulaEvaluator(request.def) })
+      if (path === "/evaluators/delete")
+        return send(res, 200, { evaluators: deleteEvaluator(String(request.id)) })
       if (path === "/evaluators/upload")
         return send(res, 200, { evaluators: await uploadScriptEvaluator(request) })
       if (path.startsWith("/live/")) {
@@ -199,7 +223,8 @@ export function install(server: ViteDevServer | PreviewServer) {
         timeoutMs > 600000
       )
         throw Error("Invalid suite or response budget.")
-      const customSpecs = (suite === "custom" && !checking ? request.customTasks : undefined) as CustomDepotSpec[] | undefined
+      const customSpecs = (suite === "custom" && !checking ? request.customTasks : undefined) as
+        CustomDepotSpec[] | undefined
       // Builds and validates the geometry. The runner process rebuilds the same tasks from the file.
       const customTotal = suite === "custom" && !checking ? buildCustomDepotTasks(customSpecs).length : 0
       const list = listAlgorithms()

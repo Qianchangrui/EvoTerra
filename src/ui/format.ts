@@ -9,9 +9,13 @@ export function download(content: string | ArrayBuffer, filename: string) {
     new Blob([content], {
       type: filename.endsWith(".ply")
         ? "application/octet-stream"
-        : filename.endsWith(".csv")
-          ? "text/csv"
-          : "application/json",
+        : filename.endsWith(".zip")
+          ? "application/zip"
+          : filename.endsWith(".html")
+            ? "text/html;charset=utf-8"
+            : filename.endsWith(".csv")
+              ? "text/csv"
+              : "application/json",
     }),
   )
   const el = document.createElement("a")

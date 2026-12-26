@@ -8,6 +8,8 @@ Give the rover one instruction, such as “Find the blue sign.” Watch it searc
 
 **[你希望下一版加入什么功能？点这里留言](https://github.com/Qianchangrui/EvoTerra/issues/1)** 可以写一句你想让小车执行的指令，或说说你还想测试哪些场景、传感器和指标。
 
+**[连续世界使用指南](docs/CONTINUOUS.md) · [复制导航指令和开发提示词](docs/EVOTERRA_PROMPT.md)**　Windows 双击 [Start-Continuous.cmd](Start-Continuous.cmd)，选择「蓝色板子」，发送“帮我找到蓝色板子，在它前面的圈里停下。”停车后换目标继续。也可以鼠标点地、导入带大权重的模型文件夹、导出 HTML、CSV 和 JSON。
+
 ![VLN Lab, VLN Drive and Open World in the EvoTerra navigation bar above a grassland simulation](docs/evoterra-overview.png)
 
 [Watch the 78-second demo](docs/media/drive.webm) · [VLN Drive](docs/WORLD.md) · [VLN Lab](docs/VLN.md) · [Architecture](ARCHITECTURE.md) · [Research protocol](RESEARCH.md) · [Validation evidence](docs/VALIDATION.md) · [Operator guide](docs/USAGE.md)
@@ -29,6 +31,14 @@ The top bar highlights the active mode in green. [VLN Lab](http://127.0.0.1:5173
 
 On Windows, double-click [Start-EvoTerra.cmd](Start-EvoTerra.cmd) to install missing local dependencies and open the console. Keep its terminal open. In PowerShell, use `npm.cmd` in place of `npm` if script execution is restricted. For a lockfile-exact installation in a clean checkout use `npm ci`.
 
+### Drive continuously from one instruction to the next
+
+Choose **Open World → Continuous world**, or [start a fresh session on seed 42](http://127.0.0.1:5173/?continuous&lang=en&seed=42&biome=Grassland). Try **Station RGB-D** with a blue sign. After STOP, pick a green sign and send a new sentence from the same pose. In VLN Drive, click a colored map marker to change the target. A completed upright drive also offers a handoff from its finish.
+
+For a ground destination, choose **Prompt + odometry**, press **Pick point**, then click terrain or the local map. The evaluator turns the route into one editable instruction. The policy never receives the map, absolute pose or reference. **Export report** downloads a ZIP with an offline trajectory report, CSV and JSON. Export before reloading the page.
+
+All three modes share the [local policy folder](algorithms/vln/README.md). For large weights, import the uncompressed folder with a trusted `agent.py` or `agent.mjs` entry. Large transfers use 8 MiB parts on loopback, with limits of 32 GiB per asset and 64 GiB per package. Executing a model requires its own runtime, memory and dependencies. Check or run the selected entry explicitly.
+
 **Offline viewing.** After a build, [Start-Offline.cmd](Start-Offline.cmd) serves the compiled app on loopback using only Node.js. The [offline guide](docs/OFFLINE.md) also covers the portable edition. Browser storage is separate on different ports.
 
 | Command | Purpose |
@@ -40,6 +50,8 @@ On Windows, double-click [Start-EvoTerra.cmd](Start-EvoTerra.cmd) to install mis
 | `npm run offline` | Serve a completed build on loopback using only Node.js |
 | `npm run test:offline` | Check local requests, alternate port selection, the worker and the four starts in Chrome |
 | `npm run test:browser` | Exercise the built site using Playwright with locally installed Chrome |
+| `npm run vln:continuous` | Open a fresh continuous session in Chinese |
+| `npm run test:continuous-browser` | Verify transfers, scene and map clicks, Drive handoff, successive prompts and offline reports |
 | `npm run simulate -- --seed 42 --duration 3600` | Run one simulated hour without a browser |
 | `npm run benchmark` | Train separately, freeze and compare four configurations on four reserved seeds for each planner |
 | `npm run probes` | Repeat the roadblock, static crate, narrow corridor and persistence fixtures |

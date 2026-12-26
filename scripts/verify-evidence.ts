@@ -589,19 +589,38 @@ for (const name of ["rendering", "rendering-history"]) {
   )
   for (const row of rendering.playback) assert.equal(row.achieved, (row.final - row.initial) / row.wall)
 }
-const tests = read("tests")
-let total = 0
-for (const suite of tests.tests) {
-  assert(existsSync(join("tests", suite.suite)))
-  for (const test of suite.tests) {
-    assert.equal(test.status, "passed")
-    total++
+// Each dated run covers the suites that existed when the run was recorded.
+// Check the most recent one against the current suite names, including additions.
+const currentSuites = readdirSync("tests")
+  .filter((n) => n.endsWith(".test.ts"))
+  .sort()
+for (const [name, suites, expected] of [
+  ["tests", 21, 107],
+  ["continuous-tests", 23, 125],
+] as const) {
+  const record = read(name)
+  const names = new Set<string>()
+  let total = 0
+  for (const suite of record.tests) {
+    assert(currentSuites.includes(suite.suite))
+    assert(!names.has(suite.suite))
+    names.add(suite.suite)
+    assert.equal(suite.status, "passed")
+    assert(suite.tests.length > 0)
+    for (const test of suite.tests) {
+      assert.equal(test.status, "passed")
+      assert(test.name && Number.isFinite(test.durationMs) && test.durationMs >= 0)
+      total++
+    }
   }
+  assert.equal(names.size, suites)
+  assert.equal(total, expected)
+  assert.equal(total, record.passed)
+  assert.equal(record.failed, 0)
+  assert.equal(record.skipped, 0)
+  if (name === "continuous-tests") assert.deepEqual([...names].sort(), currentSuites)
+  console.log(name, total, "recorded unit/integration tests in", names.size, "files")
 }
-assert.equal(total, tests.passed)
-assert.equal(tests.tests.length, readdirSync("tests").filter((n) => n.endsWith(".test.ts")).length)
-assert.equal(tests.failed + tests.skipped, 0)
-console.log("Chrome, frame rates, simulation rates and", total, "recorded unit/integration tests")
 
 let count = 0
 for (const dir of [

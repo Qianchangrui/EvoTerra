@@ -178,7 +178,7 @@ export function shortest(
 
 // Compress stair steps into human-scale turns. The instruction stays frozen
 // even when the referee computes a different best path later in the episode.
-function directionsFor(ref: Reference, yaw: number, zh: boolean) {
+export function directionsFor(ref: Reference, yaw: number, zh: boolean) {
   const path = ref.points
   if (path.length < 2) return ""
   const cuts = [0]

@@ -745,6 +745,16 @@
   background: #18292c;
   border-block: 1px solid #ffffff10;
 }
+.fd-goal-pick {
+  cursor: pointer;
+  outline: none;
+}
+.fd-goal-pick:hover circle:first-of-type,
+.fd-goal-pick:focus circle:first-of-type {
+  fill: #fff4;
+  stroke: #bcf56f;
+  stroke-width: 0.13;
+}
 .fd-key {
   padding: 10px 11px;
   font:

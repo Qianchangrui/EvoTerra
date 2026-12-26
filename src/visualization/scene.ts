@@ -12,6 +12,7 @@ import { Stations } from "./stations"
 import { CAMERA, type Sensor } from "../vln/protocol"
 import type { Quality } from "./batches"
 import { pointCloud } from "../experiments/rgbd"
+import type { LivePlan } from "../field/live-plan"
 
 const asVector = (p: Point, h: number) => new T.Vector3(p.x, h, p.z)
 const routeColor = 0xd2ff62
@@ -276,7 +277,13 @@ export class Scene {
   // The continuous world pauses at every decision. The latest frame is the pre-action pose.
   livePolicyFrame(step: number, sensors: Sensor[]) {
     const f = this.frame
-    if (!f?.liveVln || f.liveVln.step !== step || f.liveVln.phase !== "thinking" || !this.sky || !this.landscape)
+    if (
+      !f?.liveVln ||
+      f.liveVln.step !== step ||
+      f.liveVln.phase !== "thinking" ||
+      !this.sky ||
+      !this.landscape
+    )
       throw Error("World and live policy frame are not synchronized.")
     return this.renderPolicySensors(f, sensors)
   }
@@ -361,6 +368,35 @@ export class Scene {
       if (this.frame) this.receive(this.frame, undefined, this.chunks)
     }
   }
+  private preview?: LivePlan
+  previewPlan(plan?: LivePlan) {
+    this.preview = plan
+    if (this.frame && this.land) this.drawPlan(this.frame, false)
+  }
+  private drawPlan(f: Frame, reset: boolean, map?: MapFrame) {
+    const draft = !f.field && f.paused && this.preview?.at === Math.round(f.t * 60) ? this.preview : undefined
+    this.stations.update(f.field?.stations ?? draft?.stations ?? f.liveVln?.stations ?? [], this.land!, reset)
+    this.guides.update(
+      draft ? { ...f, goal: draft.goal, path: draft.reference?.points ?? [] } : f,
+      this.land!,
+      map,
+    )
+  }
+  pickFloor(clientX: number, clientY: number): Point | undefined {
+    if (!this.landscape || this.view === "Sensors") return
+    const rect = this.canvas.getBoundingClientRect()
+    const ray = new T.Raycaster()
+    ray.setFromCamera(
+      new T.Vector2(
+        (2 * (clientX - rect.left)) / rect.width - 1,
+        1 - (2 * (clientY - rect.top)) / rect.height,
+      ),
+      this.view === "First person" ? this.cameras.eye : this.cameras.main,
+    )
+    const hit = ray.intersectObjects([...this.landscape.floors.values()], false)[0]
+    if (!hit) return
+    return { x: hit.point.x, z: hit.point.z }
+  }
   receive(f: Frame, map?: MapFrame, chunks?: Chunk[]) {
     const reset =
       !this.frame ||
@@ -375,8 +411,7 @@ export class Scene {
       this.landscape!.sync(chunks, f.center)
     }
     this.landscape!.dynamic(f.movers, f.temporary)
-    this.stations.update(f.field?.stations ?? [], this.land!, reset)
-    this.guides.update(f, this.land!, map)
+    this.drawPlan(f, reset, map)
     this.previous = reset ? undefined : this.frame
     this.frame = f
     this.received = performance.now()

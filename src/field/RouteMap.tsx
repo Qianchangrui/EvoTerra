@@ -7,6 +7,7 @@ import type { Sample, WorldClient } from "./client"
 import { fmt } from "./summary"
 import { paint, type RunSide, type Target } from "./types"
 import { distanceTo, tolerance } from "./scoring"
+import { targetName } from "./targets"
 import type { Role } from "../vln/protocol"
 
 type Status = ReturnType<WorldClient["snapshot"]>
@@ -85,6 +86,10 @@ export function RouteMap({
       : { start: "Start blocked", window: "Out of range", unreachable: "No path" })[reference.blocked]
   const actual = shown ? track(shown.candidate) : [origin, ...(f.worldTrace ?? []), pose]
   const other = track(shown?.baseline)
+  const options =
+    !shown && !historic && !state.busy && !state.live && status.phase === "preview"
+      ? (start?.targets.filter((v) => v.kind === "pad" || expanded) ?? [])
+      : []
   const points = [
     origin,
     pose,
@@ -93,6 +98,7 @@ export function RouteMap({
     ...(reference?.points ?? []),
     ...(goal ? [goal] : []),
     ...(via ? [via] : []),
+    ...options,
   ]
   const xs = points.map((p) => p.x),
     zs = points.map((p) => p.z)
@@ -176,7 +182,7 @@ export function RouteMap({
         <svg
           className="fd-plot"
           viewBox={[x, z, w, h].join(" ")}
-          role="img"
+          role={options.length ? "group" : "img"}
           aria-label="Reference and actual routes"
         >
           <defs>
@@ -343,6 +349,41 @@ export function RouteMap({
               {interval} m
             </text>
           </g>
+          {options.map((v) => {
+            const label = targetName(v, zh)
+            const select = () => client.plan(v.id)
+            const color = v.kind === "pad" ? "#" + paint[v.color].toString(16).padStart(6, "0") : "#d4b484"
+            return (
+              <g
+                role="button"
+                key={v.id}
+                tabIndex={0}
+                className="fd-goal-pick"
+                data-testid={"pick-" + v.id}
+                aria-pressed={goal?.id === v.id}
+                aria-label={(zh ? "选作目标 · " : "Set goal · ") + label}
+                onClick={select}
+                onKeyDown={(ev) => {
+                  if (ev.key === "Enter" || ev.key === " ") {
+                    ev.preventDefault()
+                    ev.stopPropagation()
+                    select()
+                  }
+                }}
+              >
+                <title>{label}</title>
+                <circle cx={v.x} cy={v.z} r={1.16 * scale} fill="transparent" />
+                <circle
+                  cx={v.x}
+                  cy={v.z}
+                  r={(v.kind === "pad" ? 0.76 : 0.48) * scale}
+                  fill={color}
+                  stroke={goal?.id === v.id ? "#dbff9f" : "#ffffffab"}
+                  strokeWidth={(goal?.id === v.id ? 0.25 : 0.1) * scale}
+                />
+              </g>
+            )
+          })}
         </svg>
         <div className="fd-key">
           <i />
@@ -354,7 +395,15 @@ export function RouteMap({
               <i />A
             </>
           )}
-          <span>{zh ? "仅评测端" : "Evaluator only"}</span>
+          <span>
+            {options.length
+              ? zh
+                ? "点彩色标记选目标"
+                : "Pick a marker"
+              : zh
+                ? "仅评测端"
+                : "Evaluator only"}
+          </span>
         </div>
         {wide && series && (
           <div className="fd-scrub">

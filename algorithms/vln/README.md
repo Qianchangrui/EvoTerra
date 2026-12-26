@@ -1,5 +1,7 @@
 # Put your local VLN policy here
 
+**[大权重与连续世界说明](../../docs/CONTINUOUS.md)**　已有模型放在此目录后无需再次上传。也可在 Lab、Drive 或连续世界里选择含入口的未压缩文件夹。大文件会分块传输，权重只留在本机。检测和运行会以本机用户权限执行代码。
+
 This is the shared folder for the original rover and the depot. **Open folder** in either application points here. The menu accepts one trusted `.py` or `.mjs` file, or a directory containing exactly one `agent.py` or `agent.mjs` plus your model files. Keep related modules inside that directory.
 
 ## Use the original world

@@ -23,7 +23,7 @@ export default defineConfig({
         "**/algorithms/vln/**",
         "**/algorithms/evaluators/**",
         "**/experiments/runs/**",
-        "**/*.{pth,pt,safetensors,ckpt}",
+        "**/*.{pth,pt,safetensors,ckpt,onnx,gguf,weights,bin}",
       ],
     },
   },

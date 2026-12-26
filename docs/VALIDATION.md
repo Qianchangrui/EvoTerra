@@ -4,6 +4,12 @@
 
 Measurements are from local executions on 25 December 2026 UTC. Simulation time is the number of physics steps divided by 60. Wall time is measured by the host. Generation sweeps, cache pressure tests and physical drives have different units. Only physical drives enter navigation statistics.
 
+## Continuous world
+
+On 26 December 2026 UTC a [separate Vitest run](../experiments/evidence/continuous-tests.json) passed 125 tests in 23 files. The [continuous navigation tests](../tests/continuous.test.ts) check turns, scores and report formats. The [import tests](../tests/model-import.test.ts) check the local package protocol. These counts describe software checks and do not measure navigation performance.
+
+Run `npm run build` and `npm run test:continuous-browser` to exercise a 3D click, a map click, a Drive handoff, interrupted and resumed prompts, and report downloads. The [browser test](../scripts/browser-continuous.ts) generates a 101 MiB transfer fixture and uses a scripted agent to test the interface. For a model evaluation, use the [continuous world guide](CONTINUOUS.md) with a trusted local policy and inspect each exported turn.
+
 ## VLN Drive
 
 The [world evidence](../experiments/evidence/world/README.md) documents 24 matched trials, both failures of the station camera example, the repeat at a different viewport, and two input configurations on both platforms. The reference A* search agreed with a separate Dijkstra implementation on 40 small grids, including ordered waypoint cases. The [physics tests](../tests/world.test.ts) also cover dynamic closures, doorway clearance, stream isolation, weather, rollover checks and external actions. The [host tests](../tests/world-host.test.ts) exercise requested inputs, unsupported modalities, cumulative reports, cancellation, and failed processes.
