@@ -33,27 +33,43 @@ jobs:
       - run: npm run verify:run -- .local/smoke
       - run: npm run simulate -- --resume experiments/evidence/passage.json.gz --duration 22.3 --out .local/passage
       - run: npm run verify:run -- .local/passage
-      - if: runner.os == 'Linux'
-        run: npx playwright install --with-deps chromium
-      - if: runner.os == 'Linux'
-        env:
-          BROWSER_CHANNEL: chromium
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [exploration, navigation]
+    env:
+      BROWSER_CHANNEL: chromium
+      EVOTERRA_SOFTWARE_RENDERING: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - if: matrix.suite == 'exploration'
         run: npm run test:browser
-      - if: runner.os == 'Linux'
-        env:
-          BROWSER_CHANNEL: chromium
+      - if: matrix.suite == 'exploration'
         run: npm run test:offline
-      - if: runner.os == 'Linux'
-        env:
-          BROWSER_CHANNEL: chromium
+      - if: matrix.suite == 'navigation'
         run: npm run test:vln-browser
-      - if: runner.os == 'Linux'
-        env:
-          BROWSER_CHANNEL: chromium
+      - if: matrix.suite == 'navigation'
         run: npm run test:world-browser
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: diagnostics-${{ matrix.os }}
-          path: .local/browser/
+          name: diagnostics-${{ matrix.suite }}
+          path: |
+            .local/browser/
+            .local/vln-browser/*.png
+            .local/world-browser-*/*.png
           if-no-files-found: ignore

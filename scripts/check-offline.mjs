@@ -30,7 +30,9 @@ try {
     channel: process.env.BROWSER_CHANNEL || "chrome",
     args: ["--enable-unsafe-swiftshader"],
   })
-  const page = await browser.newPage({ viewport: { width: 1366, height: 768 } })
+  const software = process.env.EVOTERRA_SOFTWARE_RENDERING === "1"
+  const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: software ? 0.5 : 1 })
+  if (software) await page.addInitScript(() => localStorage.setItem("quality", "Research"))
   page.on("pageerror", (e) => errors.push(e.message))
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text())

@@ -1,4 +1,4 @@
-import { chromium } from "playwright"
+import { launchRoverBrowser, software } from "./browser-webgl"
 import { preview } from "vite"
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import assert from "node:assert/strict"
@@ -13,15 +13,11 @@ const server = process.env.APP_URL
   ? undefined
   : await preview({ preview: { host: "127.0.0.1", port: 4192, strictPort: false } })
 const url = process.env.APP_URL ?? server!.resolvedUrls!.local[0]
-const browser = await chromium.launch({
-  channel: process.env.BROWSER_CHANNEL || "chrome",
-  args: ["--enable-unsafe-swiftshader"],
-})
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+const { browser, context } = await launchRoverBrowser(url, 900, 12000)
+const page = await context.newPage()
 const errors: string[] = [],
   warnings: string[] = [],
   proof: object[] = []
-page.setDefaultTimeout(12000)
 page.on("pageerror", (e) => errors.push(e.message))
 page.on("console", (m) => {
   if (m.type() === "error") errors.push(m.text())
@@ -212,12 +208,15 @@ try {
   assert(bounds)
   const x = bounds.x + bounds.width / 2,
     y = bounds.y + bounds.height / 2
-  const firstView = await inspector.screenshot()
+  // Keep exactly the same crop for both images. Re-scrolling a live WebGL
+  // canvas on every capture can time out on software-rendered frames.
+  const captureGeometry = () => page.screenshot({ clip: bounds })
+  const firstView = await captureGeometry()
   await page.mouse.move(x, y)
   await page.mouse.down()
   await page.mouse.move(x + 65, y - 22, { steps: 8 })
   await page.mouse.up()
-  assert(!firstView.equals(await inspector.screenshot()), "Orbit did not change the recorded view")
+  assert(!firstView.equals(await captureGeometry()), "Orbit did not change the recorded view")
   await page.getByLabel("Replay time").fill("0")
   await page.waitForFunction(
     (t) => Number(document.querySelector("canvas.replayPlot")?.getAttribute("data-time")) < t,
@@ -236,14 +235,10 @@ try {
     await btn(tab).click()
     await shot(tab.toLowerCase())
   }
-  await btn("Replay trajectory").click()
-  await btn("Toggle playback").click()
-  await page.getByLabel("Replay time").fill("0")
   const result = JSON.parse(await exportData("Report JSON"))
   assert(result.policy.trials >= 4 && result.metrics.area > 600)
   assert(result.metrics.plans["A*"].calls > 0 && result.metrics.plans["D* Lite"].calls > 0)
   await exportData("Series CSV")
-  await exportData("Failures CSV")
   const config = JSON.parse(await exportData("Config"))
   const snap = JSON.parse(await exportData("Snapshot"))
   assert(Math.abs(snap.tick / 60 - result.metrics.simulationSeconds) < 1e-6)
@@ -264,6 +259,7 @@ try {
   await title("Close experiments").click()
   await title("Simulation settings").click()
   for (const q of ["Research", "High", "Low", "Medium"]) await page.getByLabel("Graphics").selectOption(q)
+  if (software) await page.getByLabel("Graphics").selectOption("Research")
   await page.getByLabel("Seed", { exact: true }).fill("75")
   await page.getByLabel("Starting biome").selectOption("Urban")
   await page.getByLabel("Experiment mode").selectOption("0")
@@ -404,7 +400,7 @@ try {
     await shot("checkpoint-" + id)
     // A valid WebGL draw can still show only the inside of a pine branch.
     // Count the rover's orange upper rails in a crop clear of the HUD.
-    const crop = await page.screenshot({ clip: { x: 460, y: 230, width: 520, height: 470 } })
+    const crop = await page.screenshot({ clip: { x: 460, y: 230, width: 520, height: 470 }, scale: "css" })
     const orangePixels = await page.evaluate(async (base64) => {
       const image = new Image()
       image.src = "data:image/png;base64," + base64
@@ -424,6 +420,17 @@ try {
     }, crop.toString("base64"))
     assert(orangePixels > 500, "Rover occluded at " + id)
     proof.push({ chaseView: id, orangePixels })
+    if (id === "forest") {
+      // This recorded checkpoint contains failures. A new rover can drive
+      // for a minute without a single incident, especially on a slow host.
+      await title("Experiments").click()
+      await btn("Failures").click()
+      await btn("Replay trajectory").click()
+      await btn("Toggle playback").click()
+      await page.getByLabel("Replay time").fill("0")
+      await exportData("Failures CSV")
+      await btn("Close experiments").click()
+    }
     await combo("Simulation speed").selectOption("10")
     await btn("Resume").click()
     await page.waitForFunction(

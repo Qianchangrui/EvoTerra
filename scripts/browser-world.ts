@@ -10,7 +10,8 @@ import {
   writeFileSync,
   existsSync,
 } from "node:fs"
-import { chromium, type Page } from "playwright"
+import type { Page } from "playwright"
+import { launchRoverBrowser } from "./browser-webgl"
 import { preview } from "vite"
 import { unzipSync, strFromU8 } from "fflate"
 import { folder, pythonPath } from "./vln/discovery"
@@ -24,8 +25,7 @@ const out = mkdtempSync(resolve(".local", "world-browser-"))
 const dir = (process.env.EVOTERRA_WORLD_RESULTS = join(out, "runs"))
 const server = await preview({ preview: { host: "127.0.0.1", port: 4197, strictPort: false } })
 const base = server.resolvedUrls!.local[0]
-const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome" })
-const context = await browser.newContext({ viewport: { width: 1440, height: 956 }, acceptDownloads: true })
+const { browser, context } = await launchRoverBrowser(base, 956, 22000)
 const errors: string[] = [],
   screens: string[] = [],
   ids: string[] = []
@@ -35,7 +35,6 @@ function observe(p: Page) {
   page = p
   if (observed.has(p)) return
   observed.add(p)
-  p.setDefaultTimeout(22000)
   p.on("pageerror", (e) => errors.push(e.message))
   p.on("response", (r) => {
     if (r.status() < 400) return
