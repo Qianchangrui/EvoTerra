@@ -13,6 +13,7 @@ public/assets/world-report.html -text
 *.jsonl text eol=lf
 *.svg text eol=lf
 *.png binary
+*.gif binary
 *.gz binary
 *.zip binary
 *.webm binary

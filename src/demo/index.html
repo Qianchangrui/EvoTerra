@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10171c" />
+    <meta
+      name="description"
+      content="Drive a six-wheel rover or send it after a colored sign with a single instruction. Try EvoTerra’s 3D vision-language navigation simulator in your browser."
+    />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <title>EvoTerra · VLN Simulator</title>
+    <style>
+      html,
+      body {
+        background: #10171c;
+        color: #f6fafc;
+        margin: 0;
+      }
+      .startup {
+        min-height: 88vh;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 18px;
+        font: 600 18px system-ui;
+      }
+      .startup a {
+        color: #bcf56f;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="startup">
+        <img alt="" width="48" height="46" src="/mark.svg" />EvoTerra · VLN Simulator
+        <noscript
+          >Please enable JavaScript to drive the rover.
+          <a href="https://github.com/Qianchangrui/EvoTerra">Open README</a></noscript
+        >
+      </div>
+    </div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

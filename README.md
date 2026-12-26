@@ -1,8 +1,18 @@
 # EvoTerra
 
-**Vision-language navigation and open-world exploration with a simulated six-wheel rover**
+**[▶ Try the live demo](https://qianchangrui.github.io/EvoTerra/?lang=en) · [▶ 中文在线试玩](https://qianchangrui.github.io/EvoTerra/?lang=zh)**　No installation required · 打开网页就能开车
 
-Give the rover one instruction, such as “Find the blue sign.” Watch it search in **VLN Drive**, compare two controllers on the same tasks in **VLN Lab**, or start with an empty map in **Open World** and see how it handles blocked routes and changing terrain.
+EvoTerra is a 3D vision-language navigation (VLN) simulator. Tell the six-wheel rover **“Find the blue sign and stop in its circle.”** Watch the onboard camera as it steers, or take the wheel with WASD or the on-screen arrows.
+
+[![EvoTerra’s six-wheel rover follows one instruction and stops inside the blue circle. Open the interactive demo.](docs/blue-sign.gif)](https://qianchangrui.github.io/EvoTerra/)
+
+*Recorded in the browser on grassland, seed 42, with playback sped up. The rover traveled 11.7 m in 8.0 simulated seconds with zero contacts. It stopped 1.17 m from the center, inside the 1.65 m goal radius.*
+
+**试一句话**　打开[中文版](https://qianchangrui.github.io/EvoTerra/?lang=zh)，点击「发送指令并出发」。小车会根据“帮我找到蓝色板子，在它前面的圈里停下。”自主驾驶。点「深度」可看车载相机的深度图，结束后点「导出报告」查看路线和评分。
+
+**Try another run**　Choose a green or orange sign, or use **Pick a point** to click open ground. Download **Report** for an offline route plot, CSV and JSON. [How to drive and read the scores · 操作与指标](docs/PLAY.md)
+
+The full local application adds **VLN Drive** for your own policies, **VLN Lab** for controlled comparisons and **Open World** for exploration on changing terrain.
 
 **[What should EvoTerra add next? Comment here](https://github.com/Qianchangrui/EvoTerra/issues/1)** Tell us what you want the rover to do. A single example instruction is welcome.
 
@@ -13,8 +23,6 @@ Give the rover one instruction, such as “Find the blue sign.” Watch it searc
 [参与贡献 · Contribute](CONTRIBUTING.md) · [行为准则 · Code of conduct](CODE_OF_CONDUCT.md) · [安全政策 · Security policy](SECURITY.md)
 
 **[连续世界使用指南](docs/CONTINUOUS.md) · [复制导航指令和开发提示词](docs/EVOTERRA_PROMPT.md)**　Windows 双击 [Start-Continuous.cmd](Start-Continuous.cmd)，选择「蓝色板子」，发送“帮我找到蓝色板子，在它前面的圈里停下。”停车后换目标继续。也可以鼠标点地、导入带大权重的模型文件夹、导出 HTML、CSV 和 JSON。
-
-![VLN Lab, VLN Drive and Open World in the EvoTerra navigation bar above a grassland simulation](docs/evoterra-overview.png)
 
 [Watch the 78-second demo](docs/media/drive.webm) · [VLN Drive](docs/WORLD.md) · [VLN Lab](docs/VLN.md) · [Architecture](ARCHITECTURE.md) · [Research protocol](RESEARCH.md) · [Validation evidence](docs/VALIDATION.md) · [Operator guide](docs/USAGE.md)
 
@@ -133,6 +141,8 @@ The [recording](docs/media/drive.webm) is real browser footage. It switches play
 - **Headless execution** with a fixed physics step, periodic health traces and resumable state. Use Node for unattended experiments. Browsers may throttle background tabs.
 
 ## Screenshots
+
+![VLN Lab, VLN Drive and Open World in the EvoTerra navigation bar above a grassland simulation](docs/evoterra-overview.png)
 
 | Road closure and replanning | RGB, depth and LiDAR |
 | --- | --- |
